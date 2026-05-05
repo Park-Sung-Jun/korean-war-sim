@@ -4,9 +4,9 @@
   "name_en": "Battle of Chipyong-ni",
   "period": { "start": "1951-02-13T21:00:00", "end": "1951-02-15T17:00:00" },
   "map": {
-    "center": [37.5017, 127.6253],
+    "center": [37.4768, 127.6291],
     "zoom": { "desktop": 13, "mobile": 12 },
-    "bounds": [[37.40, 127.50], [37.60, 127.75]]
+    "bounds": [[37.3751, 127.5038], [37.5751, 127.7538]]
   },
   "sides": {
     "UN": { "color": "#2563EB", "label": "UN군 (미·프랑스)" },
@@ -14,10 +14,10 @@
   },
 
   "terrain_notes": [
-    { "name": "지평리 중심",   "pos": [37.5017, 127.6253], "desc": "경의선 철도 교차점. 방어 둘레 4km 원형 진지" },
-    { "name": "북측 고지",     "pos": [37.5150, 127.6253], "desc": "중공군 주 공격 방향. 프랑스 대대 담당" },
-    { "name": "서측 고지",     "pos": [37.5017, 127.6100], "desc": "중공군 2차 공격 방향" },
-    { "name": "남측 접근로",   "pos": [37.4850, 127.6253], "desc": "구출 기갑부대 진입로" }
+    { "name": "지평역·지평리 중심", "pos": [37.4768, 127.6291], "accuracy": "verified", "desc": "지평역·지평리 중심권. 원형 방어진지 기준점" },
+    { "name": "북측 고지권",        "pos": [37.4901, 127.6291], "accuracy": "approx", "desc": "중공군 주 공격 방향. 프랑스 대대 담당 고지권" },
+    { "name": "서측 고지권",        "pos": [37.4768, 127.6138], "accuracy": "approx", "desc": "중공군 2차 공격 방향의 고지권" },
+    { "name": "남측 접근로",        "pos": [37.4601, 127.6291], "accuracy": "approx", "desc": "크롬베즈 기갑부대 구출로" }
   ],
 
   "units": [
@@ -111,20 +111,20 @@
       "description": "중공군 3개 군 4만여 명이 지평리를 4방향 동시 포위. 마을 둘레 4km의 원형 방어진지에 UN군 5,000명이 포위됨. 첫 공격에서 북측 프랑스 대대 방어선에 1,000명이 돌격.",
       "event_type": "assault",
       "units_on_map": [
-        { "unit_id": "usa_23rgt_1bn","pos": [37.5060, 127.6400], "status": "defending",  "note": "동측 방어진지. 참호·철조망 구축" },
-        { "unit_id": "usa_23rgt_2bn","pos": [37.4980, 127.6100], "status": "defending",  "note": "서측 방어진지" },
-        { "unit_id": "usa_23rgt_3bn","pos": [37.4880, 127.6253], "status": "defending",  "note": "남측 방어진지" },
-        { "unit_id": "fra_bn",       "pos": [37.5150, 127.6253], "status": "battle",     "note": "북측 방어. 중공군 1,000명 최초 돌격" },
-        { "unit_id": "usa_37arty_bn","pos": [37.5017, 127.6253], "status": "firing",     "note": "360도 포격 지원 개시" },
-        { "unit_id": "usa_tank_co",  "pos": [37.5017, 127.6253], "status": "standby",    "note": "방어선 내 기동 예비" },
-        { "unit_id": "cn_39army",    "pos": [37.5400, 127.6400], "status": "assault",    "note": "북동측 공격 주공" },
-        { "unit_id": "cn_40army",    "pos": [37.4700, 127.6200], "status": "assault",    "note": "서측·남측 포위 기동" },
-        { "unit_id": "cn_42army",    "pos": [37.4600, 127.5800], "status": "blocking",   "note": "남측 구출로 차단 배치" }
+        { "unit_id": "usa_23rgt_1bn","pos": [37.4811, 127.6438], "status": "defending",  "note": "동측 방어진지. 참호·철조망 구축" },
+        { "unit_id": "usa_23rgt_2bn","pos": [37.4731, 127.6138], "status": "defending",  "note": "서측 방어진지" },
+        { "unit_id": "usa_23rgt_3bn","pos": [37.4631, 127.6291], "status": "defending",  "note": "남측 방어진지" },
+        { "unit_id": "fra_bn",       "pos": [37.4901, 127.6291], "status": "battle",     "note": "북측 방어. 중공군 1,000명 최초 돌격" },
+        { "unit_id": "usa_37arty_bn","pos": [37.4768, 127.6291], "status": "firing",     "note": "360도 포격 지원 개시" },
+        { "unit_id": "usa_tank_co",  "pos": [37.4768, 127.6291], "status": "standby",    "note": "방어선 내 기동 예비" },
+        { "unit_id": "cn_39army",    "pos": [37.5151, 127.6438], "status": "assault",    "note": "북동측 공격 주공" },
+        { "unit_id": "cn_40army",    "pos": [37.4451, 127.6238], "status": "assault",    "note": "서측·남측 포위 기동" },
+        { "unit_id": "cn_42army",    "pos": [37.4351, 127.5838], "status": "blocking",   "note": "남측 구출로 차단 배치" }
       ],
       "frontline": [
-        [37.5150, 127.6050], [37.5200, 127.6250], [37.5150, 127.6450],
-        [37.5017, 127.6550], [37.4850, 127.6450], [37.4800, 127.6250],
-        [37.4850, 127.6050], [37.5017, 127.5950], [37.5150, 127.6050]
+        [37.4901, 127.6088], [37.4951, 127.6288], [37.4901, 127.6488],
+        [37.4768, 127.6588], [37.4601, 127.6488], [37.4551, 127.6288],
+        [37.4601, 127.6088], [37.4768, 127.5988], [37.4901, 127.6088]
       ]
     },
     {
@@ -135,12 +135,12 @@
       "description": "중공군이 북측 방어선 일부를 돌파해 진지 내 침투. 프리먼 연대장 포탄 파편에 부상당하나 지휘 유지. 전차가 기동하며 침투한 중공군 격퇴. 포병이 방어선 50m 앞까지 근접 사격.",
       "event_type": "crisis",
       "units_on_map": [
-        { "unit_id": "fra_bn",       "pos": [37.5150, 127.6253], "status": "battle",     "note": "북측 방어선 돌파 위기. 총검 돌격으로 격퇴" },
-        { "unit_id": "usa_23rgt_1bn","pos": [37.5060, 127.6400], "status": "battle",     "note": "동측 중공군 침투 교전" },
-        { "unit_id": "usa_tank_co",  "pos": [37.5080, 127.6200], "status": "assault",    "note": "침투 중공군 역습 기동" },
-        { "unit_id": "usa_37arty_bn","pos": [37.5017, 127.6253], "status": "firing",     "note": "진지 50m 앞 집중 사격. 포병 탄약 소진 위기" },
-        { "unit_id": "cn_39army",    "pos": [37.5250, 127.6350], "status": "assault",    "note": "북동측 방어선 돌파 성공 후 내부 침투" },
-        { "unit_id": "cn_40army",    "pos": [37.4800, 127.6100], "status": "assault",    "note": "서측 압박 지속" }
+        { "unit_id": "fra_bn",       "pos": [37.4901, 127.6291], "status": "battle",     "note": "북측 방어선 돌파 위기. 총검 돌격으로 격퇴" },
+        { "unit_id": "usa_23rgt_1bn","pos": [37.4811, 127.6438], "status": "battle",     "note": "동측 중공군 침투 교전" },
+        { "unit_id": "usa_tank_co",  "pos": [37.4831, 127.6238], "status": "assault",    "note": "침투 중공군 역습 기동" },
+        { "unit_id": "usa_37arty_bn","pos": [37.4768, 127.6291], "status": "firing",     "note": "진지 50m 앞 집중 사격. 포병 탄약 소진 위기" },
+        { "unit_id": "cn_39army",    "pos": [37.5001, 127.6388], "status": "assault",    "note": "북동측 방어선 돌파 성공 후 내부 침투" },
+        { "unit_id": "cn_40army",    "pos": [37.4551, 127.6138], "status": "assault",    "note": "서측 압박 지속" }
       ]
     },
     {
@@ -151,11 +151,11 @@
       "description": "일출 후 중공군 야간 공세 중단. UN군 방어선 간신히 유지. 여주에서 크롬베즈 대령의 기갑 특임대(전차 23대+보병)가 구출 기동 출발. 항공 지원으로 외곽 중공군 공격.",
       "event_type": "relief",
       "units_on_map": [
-        { "unit_id": "usa_23rgt",    "pos": [37.5017, 127.6253], "status": "defending",  "note": "방어선 보수. 사상자 집계. 탄약 재보급" },
-        { "unit_id": "fra_bn",       "pos": [37.5150, 127.6253], "status": "defending",  "note": "방어선 재정비. 사상자 100여 명" },
-        { "unit_id": "usa_5cavalry", "pos": [37.4200, 127.5800], "status": "advancing",  "note": "크롬베즈 특임대 여주 출발, 지평리 방향 북상" },
-        { "unit_id": "cn_39army",    "pos": [37.5500, 127.6500], "status": "regrouping", "note": "주간 재편성. 야간 공격 준비" },
-        { "unit_id": "cn_42army",    "pos": [37.4500, 127.6000], "status": "blocking",   "note": "구출로 차단선 강화" }
+        { "unit_id": "usa_23rgt",    "pos": [37.4768, 127.6291], "status": "defending",  "note": "방어선 보수. 사상자 집계. 탄약 재보급" },
+        { "unit_id": "fra_bn",       "pos": [37.4901, 127.6291], "status": "defending",  "note": "방어선 재정비. 사상자 100여 명" },
+        { "unit_id": "usa_5cavalry", "pos": [37.3951, 127.5838], "status": "advancing",  "note": "크롬베즈 특임대 여주 출발, 지평리 방향 북상" },
+        { "unit_id": "cn_39army",    "pos": [37.5251, 127.6538], "status": "regrouping", "note": "주간 재편성. 야간 공격 준비" },
+        { "unit_id": "cn_42army",    "pos": [37.4251, 127.6038], "status": "blocking",   "note": "구출로 차단선 강화" }
       ]
     },
     {
@@ -166,11 +166,11 @@
       "description": "중공군이 전력을 집중해 최후 총공격. 서측 2대대 방어선이 위태로워짐. 그러나 포병 탄막과 항공 지원으로 격퇴. 중공군 사상자 급증으로 공세 능력 소진.",
       "event_type": "assault",
       "units_on_map": [
-        { "unit_id": "usa_23rgt_2bn","pos": [37.4980, 127.6100], "status": "battle",     "note": "서측 최대 위기. 일부 진지 포기 후 반격" },
-        { "unit_id": "fra_bn",       "pos": [37.5150, 127.6253], "status": "battle",     "note": "북측 재공격 격퇴. 총검 돌격 2회 실시" },
-        { "unit_id": "usa_37arty_bn","pos": [37.5017, 127.6253], "status": "firing",     "note": "탄약 거의 소진. 긴급 공중 재보급" },
-        { "unit_id": "usa_5cavalry", "pos": [37.4700, 127.6100], "status": "advancing",  "note": "지평리 남방 5km. 중공군 차단선 돌파 중" },
-        { "unit_id": "cn_40army",    "pos": [37.4850, 127.6150], "status": "assault",    "note": "서측 최후 총공격. 사상자 급증" }
+        { "unit_id": "usa_23rgt_2bn","pos": [37.4731, 127.6138], "status": "battle",     "note": "서측 최대 위기. 일부 진지 포기 후 반격" },
+        { "unit_id": "fra_bn",       "pos": [37.4901, 127.6291], "status": "battle",     "note": "북측 재공격 격퇴. 총검 돌격 2회 실시" },
+        { "unit_id": "usa_37arty_bn","pos": [37.4768, 127.6291], "status": "firing",     "note": "탄약 거의 소진. 긴급 공중 재보급" },
+        { "unit_id": "usa_5cavalry", "pos": [37.4451, 127.6138], "status": "advancing",  "note": "지평리 남방 5km. 중공군 차단선 돌파 중" },
+        { "unit_id": "cn_40army",    "pos": [37.4601, 127.6188], "status": "assault",    "note": "서측 최후 총공격. 사상자 급증" }
       ]
     },
     {
@@ -181,14 +181,14 @@
       "description": "크롬베즈 대령의 전차부대가 중공군 차단선을 돌파해 지평리 진입. 포위 해제. 중공군 철수. 지평리전투로 중공군의 불패 신화가 깨지고 UN군이 반격의 자신감을 회복.",
       "event_type": "victory",
       "units_on_map": [
-        { "unit_id": "usa_5cavalry", "pos": [37.5017, 127.6253], "status": "securing",   "note": "지평리 진입. 포위 해제 완료" },
-        { "unit_id": "usa_23rgt",    "pos": [37.5017, 127.6253], "status": "securing",   "note": "54시간 방어 성공. 프리먼 대령 후송" },
-        { "unit_id": "fra_bn",       "pos": [37.5150, 127.6253], "status": "securing",   "note": "북측 방어선 유지 성공" },
-        { "unit_id": "cn_39army",    "pos": [37.5800, 127.6500], "status": "retreating", "note": "전력 소진, 북방 철수" },
-        { "unit_id": "cn_40army",    "pos": [37.4500, 127.5800], "status": "retreating", "note": "차단 실패, 철수" }
+        { "unit_id": "usa_5cavalry", "pos": [37.4768, 127.6291], "status": "securing",   "note": "지평리 진입. 포위 해제 완료" },
+        { "unit_id": "usa_23rgt",    "pos": [37.4768, 127.6291], "status": "securing",   "note": "54시간 방어 성공. 프리먼 대령 후송" },
+        { "unit_id": "fra_bn",       "pos": [37.4901, 127.6291], "status": "securing",   "note": "북측 방어선 유지 성공" },
+        { "unit_id": "cn_39army",    "pos": [37.5551, 127.6538], "status": "retreating", "note": "전력 소진, 북방 철수" },
+        { "unit_id": "cn_40army",    "pos": [37.4251, 127.5838], "status": "retreating", "note": "차단 실패, 철수" }
       ],
       "highlight_positions": [
-        { "label": "포위 해제", "pos": [37.5017, 127.6253], "icon": "victory" }
+        { "label": "포위 해제", "pos": [37.4768, 127.6291], "icon": "victory" }
       ]
     }
   ],
