@@ -1,0 +1,238 @@
+{
+  "id": "dabudong",
+  "name_ko": "다부동전투",
+  "name_en": "Battle of Tabu-dong",
+  "period": { "start": "1950-08-03T06:00:00", "end": "1950-09-15T18:00:00" },
+  "map": {
+    "center": [36.0165, 128.4052],
+    "zoom": { "desktop": 12, "mobile": 11 },
+    "bounds": [[35.85, 128.25], [36.20, 128.65]]
+  },
+  "sides": {
+    "UN": { "color": "#2563EB", "label": "국군 / UN군" },
+    "NK": { "color": "#DC2626", "label": "북한군" }
+  },
+
+  "terrain_notes": [
+    { "name": "다부동 계곡",   "pos": [36.0165, 128.4052], "desc": "경부도로 관통. 이곳이 뚫리면 대구 직통" },
+    { "name": "유학산 (839m)", "pos": [36.0272, 128.3756], "desc": "전투의 핵심 고지. 수차례 주인이 바뀜" },
+    { "name": "가산산성",      "pos": [36.0672, 128.4819], "desc": "국군 방어 좌익 거점" },
+    { "name": "낙동강 도하점", "pos": [35.9936, 128.3967], "desc": "왜관 부근. 북한군 주 도하 지점" },
+    { "name": "328고지",       "pos": [36.0050, 128.3900], "desc": "다부동 정면 핵심 고지" }
+  ],
+
+  "units": [
+    {
+      "id": "roka_1div",     "name": "국군 1사단",       "name_en": "ROK 1st Division",
+      "side": "UN", "type": "infantry", "echelon": "사단",
+      "commander": "백선엽 준장",
+      "strength": 10000,
+      "equipment": ["M1 개런드", "M2 중기관총", "105mm 곡사포", "바주카"],
+      "note": "낙동강 방어선 최북단 담당. 전사 중 '내가 후퇴하면 나를 쏴라' 선언"
+    },
+    {
+      "id": "roka_11rgt",    "name": "국군 11연대",      "name_en": "ROK 11th Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "김동빈 대령",
+      "strength": 3000,
+      "mission": "다부동 우측(동측) 가산산성 축선 방어"
+    },
+    {
+      "id": "roka_12rgt",    "name": "국군 12연대",      "name_en": "ROK 12th Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "오덕준 대령",
+      "strength": 3000,
+      "mission": "다부동 좌측(서측) 유학산 축선 방어"
+    },
+    {
+      "id": "roka_15rgt",    "name": "국군 15연대",      "name_en": "ROK 15th Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "최영희 대령",
+      "strength": 3000,
+      "mission": "다부동 정면(경부도로) 중앙 방어"
+    },
+    {
+      "id": "usa_27rgt",     "name": "미 27보병연대",    "name_en": "27th Infantry Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "존 마이클리스 대령",
+      "strength": 3500,
+      "equipment": ["M4A3 셔먼 전차", "M2 중기관총", "81mm 박격포"],
+      "mission": "국군 1사단 좌측방 지원. 위기 시 역습 투입"
+    },
+    {
+      "id": "usa_23rgt",     "name": "미 23보병연대",    "name_en": "23rd Infantry Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "폴 프리먼 대령",
+      "strength": 3500,
+      "mission": "예비대 → 전선 위기 시 증원"
+    },
+    {
+      "id": "usa_arty_17bn", "name": "미 17포병대대",    "name_en": "17th FA Battalion",
+      "side": "UN", "type": "artillery", "echelon": "대대",
+      "strength": 500,
+      "equipment": ["155mm 곡사포 M1"],
+      "mission": "국군 1사단 포병 지원"
+    },
+    {
+      "id": "nk_3div",       "name": "북한 3보병사단",   "name_en": "NK 3rd Infantry Division",
+      "side": "NK", "type": "infantry", "echelon": "사단",
+      "commander": "이영호 소장",
+      "strength": 11000,
+      "equipment": ["T-34 전차 35대", "SU-76 자주포", "76mm 야포", "PPSh-41"],
+      "mission": "경부도로 정면 돌파 주공"
+    },
+    {
+      "id": "nk_13div",      "name": "북한 13보병사단",  "name_en": "NK 13th Infantry Division",
+      "side": "NK", "type": "infantry", "echelon": "사단",
+      "commander": "최인 소장",
+      "strength": 9000,
+      "equipment": ["T-34 전차 20대", "122mm 곡사포", "PPSh-41"],
+      "mission": "유학산 방면 서측 우회 공격"
+    },
+    {
+      "id": "nk_15div",      "name": "북한 15보병사단",  "name_en": "NK 15th Infantry Division",
+      "side": "NK", "type": "infantry", "echelon": "사단",
+      "commander": "박성철 소장",
+      "strength": 9000,
+      "equipment": ["T-34 전차 15대", "76mm 야포"],
+      "mission": "가산산성 방면 동측 우회 공격"
+    },
+    {
+      "id": "nk_105armored", "name": "북한 105전차사단(일부)", "name_en": "NK 105th Armored Division (det.)",
+      "side": "NK", "type": "armor", "echelon": "혼성",
+      "strength": 1500,
+      "equipment": ["T-34/85 전차 40대"],
+      "mission": "경부도로 돌파 전차 선봉"
+    }
+  ],
+
+  "keyframes": [
+    {
+      "id": "kf1",
+      "datetime": "1950-08-03T06:00:00",
+      "label": "북한군 총공세 개시",
+      "phase": "최초 공세",
+      "description": "북한군 3·13·15사단이 낙동강을 도하해 다부동 정면 공세. T-34 전차가 경부도로를 따라 남하. 국군 1사단이 다부동 일대 방어진지 구축해 저지.",
+      "event_type": "assault",
+      "units_on_map": [
+        { "unit_id": "roka_1div",    "pos": [36.0165, 128.4052], "status": "defending", "note": "다부동 방어진지 구축 완료" },
+        { "unit_id": "roka_12rgt",   "pos": [36.0300, 128.3800], "status": "defending", "note": "유학산 방어진지" },
+        { "unit_id": "roka_15rgt",   "pos": [36.0165, 128.4052], "status": "defending", "note": "경부도로 정면 방어" },
+        { "unit_id": "roka_11rgt",   "pos": [36.0200, 128.4400], "status": "defending", "note": "가산산성 방면 방어" },
+        { "unit_id": "usa_27rgt",    "pos": [35.9800, 128.3800], "status": "standby",   "note": "대구 북방 예비 위치" },
+        { "unit_id": "nk_3div",      "pos": [36.1000, 128.4200], "status": "advancing", "note": "경부도로 따라 남하 개시" },
+        { "unit_id": "nk_105armored","pos": [36.1200, 128.4100], "status": "advancing", "note": "T-34 선봉 남하" },
+        { "unit_id": "nk_13div",     "pos": [36.0800, 128.3600], "status": "advancing", "note": "유학산 서측 우회 기동" },
+        { "unit_id": "nk_15div",     "pos": [36.0900, 128.4700], "status": "advancing", "note": "가산 동측 우회 기동" }
+      ],
+      "frontline": [
+        [36.0400, 128.3200], [36.0500, 128.3700], [36.0600, 128.4200], [36.0500, 128.4800]
+      ]
+    },
+    {
+      "id": "kf2",
+      "datetime": "1950-08-06T06:00:00",
+      "label": "유학산 전투 — 고지쟁탈 시작",
+      "phase": "고지전",
+      "description": "북한 13사단이 유학산(839m)을 공격. 국군 12연대가 반격하며 하루에도 수차례 고지 주인이 바뀌는 치열한 전투. 야포 지원 없는 백병전이 주를 이룸.",
+      "event_type": "battle",
+      "units_on_map": [
+        { "unit_id": "roka_12rgt",   "pos": [36.0272, 128.3756], "status": "battle",    "note": "유학산 정상 고지전, 3차례 빼앗고 빼앗김" },
+        { "unit_id": "roka_15rgt",   "pos": [36.0100, 128.4000], "status": "defending", "note": "328고지 방어선 유지" },
+        { "unit_id": "roka_11rgt",   "pos": [36.0350, 128.4600], "status": "defending", "note": "가산 방어 유지" },
+        { "unit_id": "usa_27rgt",    "pos": [35.9700, 128.3700], "status": "standby",   "note": "역습 대기" },
+        { "unit_id": "nk_13div",     "pos": [36.0500, 128.3600], "status": "assault",   "note": "유학산 정상 탈취 후 재반격 당함" },
+        { "unit_id": "nk_3div",      "pos": [36.0700, 128.4100], "status": "advancing", "note": "경부도로 계속 압박" },
+        { "unit_id": "nk_15div",     "pos": [36.0600, 128.4700], "status": "assault",   "note": "가산 공격 지속" }
+      ],
+      "frontline": [
+        [36.0100, 128.3200], [36.0200, 128.3700], [36.0300, 128.4200], [36.0200, 128.4800]
+      ]
+    },
+    {
+      "id": "kf3",
+      "datetime": "1950-08-13T06:00:00",
+      "label": "전선 붕괴 위기 — 백선엽 선언",
+      "phase": "최대 위기",
+      "description": "북한군 3사단 T-34가 경부도로를 돌파, 국군 진지 붕괴 직전. 백선엽 사단장이 직접 최전선에 나서 '내가 후퇴하면 나를 쏴라'를 외치며 장병들을 독려. 전선 간신히 유지.",
+      "event_type": "crisis",
+      "units_on_map": [
+        { "unit_id": "roka_15rgt",   "pos": [36.0050, 128.3950], "status": "crisis",    "note": "328고지 탈취당함. 경부도로 방어선 위협" },
+        { "unit_id": "roka_12rgt",   "pos": [36.0272, 128.3756], "status": "defending", "note": "유학산 방어 중, 좌측방 위협" },
+        { "unit_id": "roka_1div",    "pos": [36.0100, 128.4050], "status": "defending", "note": "백선엽 사단장 최전선 지휘" },
+        { "unit_id": "usa_27rgt",    "pos": [35.9900, 128.3900], "status": "advancing", "note": "경부도로 역습 투입 결정" },
+        { "unit_id": "usa_arty_17bn","pos": [35.9500, 128.4200], "status": "firing",    "note": "155mm 집중 지원 사격" },
+        { "unit_id": "nk_3div",      "pos": [36.0350, 128.4100], "status": "advancing", "note": "T-34 경부도로 돌파, 328고지 점령" },
+        { "unit_id": "nk_105armored","pos": [36.0200, 128.4000], "status": "advancing", "note": "T-34 8대 경부도로 남하 중" },
+        { "unit_id": "nk_13div",     "pos": [36.0400, 128.3600], "status": "assault",   "note": "유학산 재공격 중" }
+      ],
+      "frontline": [
+        [35.9800, 128.3000], [36.0000, 128.3500], [36.0100, 128.4000], [36.0050, 128.4700]
+      ]
+    },
+    {
+      "id": "kf4",
+      "datetime": "1950-08-14T12:00:00",
+      "label": "미군 증원 — 전선 안정화",
+      "phase": "증원 반격",
+      "description": "미 27연대 전차·보병이 역습 개시. F-51 무스탕 전투기가 T-34를 집중 공격해 12대 격파. 백선엽 사단장과 마이클리스 대령의 국·미군 합동 반격으로 328고지 탈환.",
+      "event_type": "counterattack",
+      "units_on_map": [
+        { "unit_id": "usa_27rgt",    "pos": [36.0100, 128.4000], "status": "assault",   "note": "경부도로 전차 역습. T-34 12대 격파" },
+        { "unit_id": "roka_15rgt",   "pos": [36.0150, 128.4050], "status": "advancing", "note": "미군 역습에 합세, 328고지 탈환 개시" },
+        { "unit_id": "roka_12rgt",   "pos": [36.0272, 128.3756], "status": "advancing", "note": "유학산 반격" },
+        { "unit_id": "roka_1div",    "pos": [36.0165, 128.4052], "status": "advancing", "note": "전 연대 반격 명령" },
+        { "unit_id": "nk_3div",      "pos": [36.0500, 128.4200], "status": "retreating","note": "전차 대거 손실, 후퇴 시작" },
+        { "unit_id": "nk_13div",     "pos": [36.0500, 128.3700], "status": "retreating","note": "유학산 탈취 실패, 후퇴" }
+      ],
+      "frontline": [
+        [36.0000, 128.3200], [36.0200, 128.3700], [36.0400, 128.4100], [36.0300, 128.4700]
+      ]
+    },
+    {
+      "id": "kf5",
+      "datetime": "1950-09-01T06:00:00",
+      "label": "전선 교착 — 소모전",
+      "phase": "교착",
+      "description": "8월 중순 이후 북한군의 대규모 돌파 시도는 좌절됐으나 산발적 공격 계속. 양측 모두 큰 손실로 공세 능력 저하. 국군 1사단이 다부동 방어선 완전 고착화.",
+      "event_type": "stalemate",
+      "units_on_map": [
+        { "unit_id": "roka_12rgt",   "pos": [36.0272, 128.3756], "status": "defending", "note": "유학산 최종 확보" },
+        { "unit_id": "roka_15rgt",   "pos": [36.0165, 128.4052], "status": "defending", "note": "328고지·다부동 정면 방어 유지" },
+        { "unit_id": "roka_11rgt",   "pos": [36.0350, 128.4600], "status": "defending", "note": "가산산성 방어 유지" },
+        { "unit_id": "usa_27rgt",    "pos": [35.9800, 128.3800], "status": "standby",   "note": "예비 위치 복귀" },
+        { "unit_id": "nk_3div",      "pos": [36.0700, 128.4200], "status": "defending", "note": "공세 포기, 진지 구축" },
+        { "unit_id": "nk_13div",     "pos": [36.0600, 128.3700], "status": "defending", "note": "병력 재편성 중" }
+      ],
+      "frontline": [
+        [36.0100, 128.3200], [36.0300, 128.3700], [36.0500, 128.4200], [36.0400, 128.5000]
+      ]
+    },
+    {
+      "id": "kf6",
+      "datetime": "1950-09-15T12:00:00",
+      "label": "인천상륙 소식 — 북한군 철수",
+      "phase": "전투 종료",
+      "description": "인천상륙작전 성공 소식에 낙동강 전선 북한군 전체가 퇴각 명령. 43일 만에 다부동 방어선 완전 유지. 국군 1사단이 즉각 북진 추격 개시.",
+      "event_type": "victory",
+      "units_on_map": [
+        { "unit_id": "roka_1div",    "pos": [36.0165, 128.4052], "status": "advancing", "note": "북진 추격 개시" },
+        { "unit_id": "usa_27rgt",    "pos": [36.0800, 128.4200], "status": "advancing", "note": "북한군 추격" },
+        { "unit_id": "nk_3div",      "pos": [36.3000, 128.5000], "status": "retreating","note": "퇴각 명령, 북으로 패주" },
+        { "unit_id": "nk_13div",     "pos": [36.2500, 128.4000], "status": "retreating","note": "패주 중" },
+        { "unit_id": "nk_15div",     "pos": [36.3000, 128.5500], "status": "retreating","note": "패주 중" }
+      ],
+      "frontline": null
+    }
+  ],
+
+  "result": {
+    "outcome": "국군/UN 방어 성공",
+    "summary": "43일간 다부동 방어선 완전 사수. 대구-부산 방어의 핵심 고리를 지켜냄.",
+    "casualties": {
+      "ROK": { "killed": 4884, "wounded": 7500 },
+      "NK":  { "killed": 18000, "destroyed_tanks": 75 }
+    },
+    "strategic_impact": "낙동강 방어선 사수로 인천상륙작전 여건 조성. 백선엽 사단장 전쟁 영웅으로 부상."
+  }
+}

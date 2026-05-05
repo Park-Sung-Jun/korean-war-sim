@@ -1,0 +1,251 @@
+{
+  "id": "jangjiho",
+  "name_ko": "장진호전투",
+  "name_en": "Battle of Chosin Reservoir",
+  "period": { "start": "1950-11-27T22:00:00", "end": "1950-12-13T12:00:00" },
+  "map": {
+    "center": [40.3200, 127.3500],
+    "zoom": { "desktop": 11, "mobile": 10 },
+    "bounds": [[39.70, 127.10], [40.60, 127.75]]
+  },
+  "sides": {
+    "UN": { "color": "#2563EB", "label": "UN군 (미 해병 1사단)" },
+    "CN": { "color": "#DC2626", "label": "중공군 9병단" }
+  },
+
+  "terrain_notes": [
+    { "name": "장진호",          "pos": [40.3200, 127.4000], "desc": "해발 1,000m 산악호수. 겨울 영하 40도" },
+    { "name": "유담리",          "pos": [40.4036, 127.2836], "desc": "해병 5·7연대 위치. 장진호 최북단 전진기지" },
+    { "name": "덕동고개(1221m)", "pos": [40.3378, 127.3178], "desc": "유담리~하갈우리 연결 유일 도로. Fox중대 사수" },
+    { "name": "하갈우리",        "pos": [40.2894, 127.3583], "desc": "UN군 주 집결지·임시 활주로 위치" },
+    { "name": "고토리",          "pos": [40.2028, 127.3861], "desc": "해병 1연대 거점. 흥남 탈출 마지막 관문" },
+    { "name": "장진호 동안",     "pos": [40.3300, 127.4500], "desc": "미 7사단 31연대전투단 위치. 완전 포위 섬멸" },
+    { "name": "흥남",            "pos": [39.8303, 127.6253], "desc": "해상 철수 최종 목적지" }
+  ],
+
+  "units": [
+    {
+      "id": "usmc_1div",      "name": "미 해병 1사단",         "name_en": "1st Marine Division",
+      "side": "UN", "type": "marine", "echelon": "사단",
+      "commander": "올리버 스미스 소장",
+      "strength": 15000,
+      "equipment": ["M26 퍼싱 전차", "M4A3 셔먼", "105mm 곡사포", "75mm 무반동총"],
+      "note": "포위 속 17일 전투 후 흥남 철수 성공"
+    },
+    {
+      "id": "usmc_5rgt",      "name": "미 해병 5연대",         "name_en": "5th Marines",
+      "side": "UN", "type": "marine", "echelon": "연대",
+      "commander": "레이먼드 머레이 대령",
+      "strength": 3800,
+      "mission": "유담리 서측 방어 → 하갈우리 철수 주공"
+    },
+    {
+      "id": "usmc_7rgt",      "name": "미 해병 7연대",         "name_en": "7th Marines",
+      "side": "UN", "type": "marine", "echelon": "연대",
+      "commander": "호머 리첸버거 대령",
+      "strength": 3800,
+      "mission": "유담리 동측 방어 → 하갈우리 철수"
+    },
+    {
+      "id": "usmc_1rgt",      "name": "미 해병 1연대",         "name_en": "1st Marines",
+      "side": "UN", "type": "marine", "echelon": "연대",
+      "commander": "루이스 풀러 대령",
+      "strength": 3800,
+      "mission": "하갈우리·고토리 방어 및 보급로 확보"
+    },
+    {
+      "id": "usmc_fox_co",    "name": "미 해병 Fox중대 (F/2/7)", "name_en": "Fox Company, 2/7 Marines",
+      "side": "UN", "type": "marine", "echelon": "중대",
+      "commander": "윌리엄 바버 대위",
+      "strength": 246,
+      "equipment": ["M1 개런드", "M1919 기관총", "60mm 박격포"],
+      "note": "덕동고개 5일 사수. 바버 대위 의회 명예 훈장 수훈"
+    },
+    {
+      "id": "usa_31rct",      "name": "미 육군 31연대전투단(TF Faith)", "name_en": "31st RCT (Task Force Faith)",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "앨런 맥클린 대령 → 돈 페이스 중령",
+      "strength": 3200,
+      "equipment": ["M4A3 셔먼 전차", "105mm 곡사포"],
+      "note": "장진호 동안 배치. 포위 후 궤멸. 페이스 중령 전사(명예 훈장 수훈)"
+    },
+    {
+      "id": "brit_41cdo",     "name": "영국 해병 41코만도",    "name_en": "41 Commando Royal Marines",
+      "side": "UN", "type": "marine", "echelon": "대대",
+      "commander": "더글라스 드리스데일 중령",
+      "strength": 235,
+      "mission": "고토리 방어 지원. 드리스데일 특임대(TF Drysdale) 구성"
+    },
+    {
+      "id": "cn_9corps",      "name": "중공군 9병단",           "name_en": "PLA 9th Army Corps",
+      "side": "CN", "type": "infantry", "echelon": "군단",
+      "commander": "송시륜 사령관",
+      "strength": 120000,
+      "equipment": ["PPSh-41", "경박격포", "76mm 야포"],
+      "note": "혹한 속 동계장비 부족. 동상 사상자 다수. 실제 전투 가용 병력 60,000여 명"
+    },
+    {
+      "id": "cn_20army",      "name": "중공군 20군",            "name_en": "PLA 20th Army",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "commander": "장익선 군단장",
+      "strength": 40000,
+      "equipment": ["PPSh-41", "경박격포"],
+      "mission": "유담리 서측 포위 — 해병 5연대 공격"
+    },
+    {
+      "id": "cn_27army",      "name": "중공군 27군",            "name_en": "PLA 27th Army",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "commander": "팽덕청 군단장",
+      "strength": 40000,
+      "mission": "유담리 동측·장진호 동안 포위 — 해병 7연대·31연대전투단 공격"
+    },
+    {
+      "id": "cn_26army",      "name": "중공군 26군",            "name_en": "PLA 26th Army",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "commander": "장인초 군단장",
+      "strength": 30000,
+      "mission": "고토리·하갈우리 방면 차단 및 예비 투입"
+    }
+  ],
+
+  "keyframes": [
+    {
+      "id": "kf1",
+      "datetime": "1950-11-27T22:00:00",
+      "label": "중공군 포위망 발동",
+      "phase": "포위 개시",
+      "description": "영하 40도 혹한의 밤. 중공군 9병단 12만 명이 동시에 공격 개시. 유담리의 해병 5·7연대, 장진호 동안의 31연대전투단이 순식간에 고립. 덕동고개도 포위됨.",
+      "event_type": "assault",
+      "units_on_map": [
+        { "unit_id": "usmc_5rgt",   "pos": [40.4036, 127.2736], "status": "defending",  "note": "유담리 서측 방어진지. 중공군 파상 공격" },
+        { "unit_id": "usmc_7rgt",   "pos": [40.4036, 127.2936], "status": "defending",  "note": "유담리 동측 방어진지" },
+        { "unit_id": "usmc_fox_co", "pos": [40.3378, 127.3178], "status": "defending",  "note": "덕동고개 진지 구축. 이미 포위됨" },
+        { "unit_id": "usmc_1rgt",   "pos": [40.2028, 127.3861], "status": "defending",  "note": "고토리 방어진지" },
+        { "unit_id": "usa_31rct",   "pos": [40.3300, 127.4500], "status": "defending",  "note": "장진호 동안. 포위망 형성 중" },
+        { "unit_id": "brit_41cdo",  "pos": [40.2028, 127.3861], "status": "defending",  "note": "고토리 지원" },
+        { "unit_id": "cn_20army",   "pos": [40.4500, 127.2500], "status": "assault",    "note": "20군 유담리 서측 3개 사단 돌격" },
+        { "unit_id": "cn_27army",   "pos": [40.4500, 127.3500], "status": "assault",    "note": "27군 유담리 동측·동안 공격" },
+        { "unit_id": "cn_26army",   "pos": [40.2500, 127.3700], "status": "advancing",  "note": "26군 하갈우리·고토리 차단 기동" }
+      ],
+      "frontline": null
+    },
+    {
+      "id": "kf2",
+      "datetime": "1950-11-28T12:00:00",
+      "label": "유담리 포위 완성",
+      "phase": "포위",
+      "description": "해병 5·7연대 8천 명이 유담리에서 완전 포위. 탄약·식량·연료 보급 차단. 부상자 속출. 스미스 사단장이 하갈우리로의 통합 철수를 결정. Fox중대는 덕동고개 단독 사수 명령.",
+      "event_type": "encirclement",
+      "units_on_map": [
+        { "unit_id": "usmc_5rgt",   "pos": [40.4036, 127.2836], "status": "encircled",  "note": "포위 완성. 부상자 급증. 공중 보급 요청" },
+        { "unit_id": "usmc_7rgt",   "pos": [40.4036, 127.2836], "status": "encircled",  "note": "포위 완성. 탄약 부족" },
+        { "unit_id": "usmc_fox_co", "pos": [40.3378, 127.3178], "status": "encircled",  "note": "덕동고개 포위. 바버 대위 포위된 채 사수 명령" },
+        { "unit_id": "usa_31rct",   "pos": [40.3300, 127.4500], "status": "encircled",  "note": "동안 완전 고립. 맥클린 대령 전사" },
+        { "unit_id": "usmc_1rgt",   "pos": [40.2894, 127.3583], "status": "defending",  "note": "하갈우리 방어. 임시 활주로 공사 개시" },
+        { "unit_id": "cn_20army",   "pos": [40.4600, 127.2600], "status": "encircling", "note": "유담리 포위망 완성" },
+        { "unit_id": "cn_27army",   "pos": [40.4000, 127.4200], "status": "assault",    "note": "31연대전투단 공격 집중" },
+        { "unit_id": "cn_26army",   "pos": [40.2600, 127.4000], "status": "advancing",  "note": "하갈우리 차단 진격 중" }
+      ]
+    },
+    {
+      "id": "kf3",
+      "datetime": "1950-11-29T12:00:00",
+      "label": "덕동고개 사투 / 동안 부대 위기",
+      "phase": "포위",
+      "description": "Fox중대 246명이 덕동고개에서 중공군 2,000명을 맞아 사투. 장진호 동안의 TF Faith는 중공군 파상공격으로 궤멸 직전. 공중 보급기가 하갈우리 임시 활주로에 착륙.",
+      "event_type": "battle",
+      "units_on_map": [
+        { "unit_id": "usmc_fox_co", "pos": [40.3378, 127.3178], "status": "battle",     "note": "5일째 사투. 전사 26명, 부상 89명. 진지 사수" },
+        { "unit_id": "usa_31rct",   "pos": [40.3100, 127.4300], "status": "crisis",     "note": "페이스 중령 지휘. 중공군에 압도됨" },
+        { "unit_id": "usmc_5rgt",   "pos": [40.4036, 127.2836], "status": "encircled",  "note": "유담리 포위 지속. 공중 보급 수령" },
+        { "unit_id": "usmc_1rgt",   "pos": [40.2894, 127.3583], "status": "defending",  "note": "하갈우리 활주로 완공. 부상자 후송 개시" },
+        { "unit_id": "cn_27army",   "pos": [40.3500, 127.4400], "status": "assault",    "note": "TF Faith 포위 공격 집중" }
+      ]
+    },
+    {
+      "id": "kf4",
+      "datetime": "1950-12-01T06:00:00",
+      "label": "유담리 철수 개시 — 14마일 전투 행진",
+      "phase": "철수",
+      "description": "해병 5·7연대가 포위를 뚫고 유담리에서 하갈우리로 철수 개시. 영하 40도, 14마일(22km) 도로 양측 중공군과 교전하며 행진. '진격방향을 바꿨을 뿐이다(We're not retreating, we're advancing in a different direction)'.",
+      "event_type": "retreat",
+      "units_on_map": [
+        { "unit_id": "usmc_5rgt",   "pos": [40.3700, 127.3000], "status": "retreating", "note": "유담리→하갈우리 14마일 전투 행진 중" },
+        { "unit_id": "usmc_7rgt",   "pos": [40.3800, 127.2900], "status": "retreating", "note": "5연대와 함께 하갈우리 방향 철수" },
+        { "unit_id": "usmc_fox_co", "pos": [40.3378, 127.3178], "status": "defending",  "note": "덕동고개 계속 사수. 5·7연대 통로 확보" },
+        { "unit_id": "usa_31rct",   "pos": [40.3000, 127.4200], "status": "retreating", "note": "TF Faith 붕괴 직전. 페이스 중령 중상" },
+        { "unit_id": "usmc_1rgt",   "pos": [40.2894, 127.3583], "status": "defending",  "note": "하갈우리 수비 유지. 5·7연대 도착 준비" },
+        { "unit_id": "cn_20army",   "pos": [40.4200, 127.2700], "status": "pursuit",    "note": "철수 해병대 추격" },
+        { "unit_id": "cn_27army",   "pos": [40.3700, 127.4300], "status": "assault",    "note": "TF Faith 추격 공격" }
+      ]
+    },
+    {
+      "id": "kf5",
+      "datetime": "1950-12-02T12:00:00",
+      "label": "TF Faith 궤멸 / 해병 하갈우리 집결",
+      "phase": "위기",
+      "description": "장진호 동안 31연대전투단(TF Faith) 궤멸. 페이스 중령 전사. 생존자 1,050명이 장진호 얼음 위를 걸어 서안으로 탈출. 해병 5·7연대는 하갈우리 도착, 18시간 만에 도로 돌파 성공.",
+      "event_type": "defeat",
+      "units_on_map": [
+        { "unit_id": "usmc_5rgt",   "pos": [40.2894, 127.3583], "status": "securing",   "note": "하갈우리 도착 완료. 사상자 1,400명" },
+        { "unit_id": "usmc_7rgt",   "pos": [40.2894, 127.3583], "status": "securing",   "note": "하갈우리 집결" },
+        { "unit_id": "usmc_fox_co", "pos": [40.3378, 127.3178], "status": "relieved",   "note": "5일 사수 후 5연대에 의해 구조" },
+        { "unit_id": "usa_31rct",   "pos": [40.3100, 127.3800], "status": "destroyed",  "note": "궤멸. 생존자 1,050명이 얼음 위로 탈출" },
+        { "unit_id": "usmc_1rgt",   "pos": [40.2894, 127.3583], "status": "defending",  "note": "하갈우리 방어 유지" },
+        { "unit_id": "cn_27army",   "pos": [40.3500, 127.4000], "status": "advancing",  "note": "동안 완전 장악, 하갈우리 포위 압박" }
+      ]
+    },
+    {
+      "id": "kf6",
+      "datetime": "1950-12-06T12:00:00",
+      "label": "하갈우리 탈출 — 고토리 돌파",
+      "phase": "철수",
+      "description": "해병 1사단 전체가 하갈우리에서 고토리를 향해 철수. 항공 지원 하에 도로 양측 중공군 격퇴하며 돌파. 부상자는 차량·항공기로 후송. 장진호 댐 파괴로 수위 저하.",
+      "event_type": "retreat",
+      "units_on_map": [
+        { "unit_id": "usmc_1div",   "pos": [40.2400, 127.3700], "status": "retreating", "note": "하갈우리→고토리 11마일 돌파 행진" },
+        { "unit_id": "cn_26army",   "pos": [40.2200, 127.3900], "status": "blocking",   "note": "고토리 전방 차단선 구축" }
+      ]
+    },
+    {
+      "id": "kf7",
+      "datetime": "1950-12-09T12:00:00",
+      "label": "수문교 복구 — 마지막 관문 돌파",
+      "phase": "철수",
+      "description": "중공군이 파괴한 고토리 남방 수문교를 공중으로 낙하한 교량 부품으로 긴급 복구. 최후 관문 돌파 성공. 1사단이 진흥리를 거쳐 흥남 평야로 진출.",
+      "event_type": "breakthrough",
+      "units_on_map": [
+        { "unit_id": "usmc_1div",   "pos": [40.1500, 127.4200], "status": "retreating", "note": "수문교 복구 후 진흥리 방면 철수" },
+        { "unit_id": "cn_26army",   "pos": [40.2000, 127.4000], "status": "pursuit",    "note": "해병 추격. 동상 사상자로 전투력 급감" }
+      ],
+      "highlight_positions": [
+        { "label": "수문교 복구", "pos": [40.1900, 127.3900], "icon": "engineering" }
+      ]
+    },
+    {
+      "id": "kf8",
+      "datetime": "1950-12-13T12:00:00",
+      "label": "흥남 도달 — 철수 완료",
+      "phase": "작전 종료",
+      "description": "미 해병 1사단이 17일간의 전투 끝에 흥남 도달. 105,000명 병력·피난민 98,000명을 흥남에서 해상으로 철수(크리스마스 카고 작전). 전쟁 역사상 가장 드라마틱한 철수 성공.",
+      "event_type": "evacuation",
+      "units_on_map": [
+        { "unit_id": "usmc_1div",   "pos": [39.8303, 127.6253], "status": "securing",   "note": "흥남 집결. 해상 철수 대기" },
+        { "unit_id": "cn_9corps",   "pos": [40.0500, 127.5000], "status": "advancing",  "note": "추격. 흥남 외곽 도달하나 저지됨" }
+      ],
+      "highlight_positions": [
+        { "label": "흥남 철수 부두", "pos": [39.8303, 127.6253], "icon": "evacuation" }
+      ]
+    }
+  ],
+
+  "result": {
+    "outcome": "전술적 철수 성공",
+    "summary": "포위된 1만5천 명이 12만 명의 중공군을 뚫고 흥남까지 철수. 미 해병 역사상 가장 빛나는 전투.",
+    "casualties": {
+      "UN":  { "killed": 4385, "wounded": 7000, "missing": 7338, "frostbite": 7000 },
+      "CN":  { "killed": 25000, "wounded": 25000, "frostbite": 30000 }
+    },
+    "strategic_impact": "중공군 9병단 전투력 완전 소진. 흥남 철수로 10만 피난민 구출."
+  }
+}

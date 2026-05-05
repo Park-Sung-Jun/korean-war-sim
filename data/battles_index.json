@@ -1,0 +1,82 @@
+{
+  "battles": [
+    {
+      "id": "incheon_landing",
+      "name_ko": "인천상륙작전",
+      "name_en": "Operation Chromite",
+      "period": { "start": "1950-09-15", "end": "1950-09-28" },
+      "location": { "name": "인천·서울", "center": [37.4748, 126.6178] },
+      "zoom": { "desktop": 11, "mobile": 10 },
+      "thumbnail": "incheon",
+      "tag": "UN 역전",
+      "summary": "맥아더 장군 지휘 하에 미 해병 1사단이 인천에 기습 상륙, 서울을 탈환하며 전세를 역전시킨 20세기 최대의 상륙작전",
+      "result": "UN 승리",
+      "casualties": { "UN": 3500, "NK": 14000 }
+    },
+    {
+      "id": "dabudong",
+      "name_ko": "다부동전투",
+      "name_en": "Battle of Tabu-dong",
+      "period": { "start": "1950-08-03", "end": "1950-09-15" },
+      "location": { "name": "경북 칠곡군 다부동", "center": [36.0165, 128.4052] },
+      "zoom": { "desktop": 12, "mobile": 11 },
+      "thumbnail": "dabudong",
+      "tag": "낙동강 사수",
+      "summary": "백선엽 장군의 국군 1사단이 낙동강 방어선 최북단에서 북한군 3개 사단의 파상공세를 43일간 저지한 결정적 방어전",
+      "result": "국군/UN 승리",
+      "casualties": { "UN": 7000, "NK": 18000 }
+    },
+    {
+      "id": "jangjiho",
+      "name_ko": "장진호전투",
+      "name_en": "Battle of Chosin Reservoir",
+      "period": { "start": "1950-11-27", "end": "1950-12-13" },
+      "location": { "name": "함경남도 장진군", "center": [40.3200, 127.3500] },
+      "zoom": { "desktop": 11, "mobile": 10 },
+      "thumbnail": "jangjiho",
+      "tag": "영웅적 후퇴",
+      "summary": "영하 40도 혹한 속 미 해병 1사단 1만5천 명이 중공군 12만 명에 포위당한 채 17일간 전투하며 흥남으로 철수한 전설적인 전투",
+      "result": "전술적 철수 성공",
+      "casualties": { "UN": 10000, "CN": 50000 }
+    },
+    {
+      "id": "jipyeongni",
+      "name_ko": "지평리전투",
+      "name_en": "Battle of Chipyong-ni",
+      "period": { "start": "1951-02-13", "end": "1951-02-15" },
+      "location": { "name": "경기도 양평군 지평면", "center": [37.5017, 127.6253] },
+      "zoom": { "desktop": 13, "mobile": 12 },
+      "thumbnail": "jipyeongni",
+      "tag": "중공군 신화 붕괴",
+      "summary": "미 23연대와 프랑스 대대 5천 명이 중공군 5개 사단 4만 명의 포위 공격을 사흘간 격퇴, 중공군 불패신화를 깨뜨린 전환점",
+      "result": "UN 승리",
+      "casualties": { "UN": 600, "CN": 5000 }
+    },
+    {
+      "id": "paro_lake",
+      "name_ko": "파로호전투",
+      "name_en": "Battle of Hwacheon",
+      "period": { "start": "1951-05-20", "end": "1951-05-27" },
+      "location": { "name": "강원도 화천군", "center": [38.0833, 127.7167] },
+      "zoom": { "desktop": 12, "mobile": 11 },
+      "thumbnail": "paro_lake",
+      "tag": "중공군 포위섬멸",
+      "summary": "국군 6사단이 이승만 대통령의 특명 아래 파로호 일대에서 중공군 63군 5만여 명을 포위 섬멸, 이승만이 '파로호(破虜湖)'로 명명",
+      "result": "국군 대승",
+      "casualties": { "KOR": 2000, "CN": 24000 }
+    },
+    {
+      "id": "anju_pakchon",
+      "name_ko": "안주·박천·운산전투",
+      "name_en": "Battle of Unsan",
+      "period": { "start": "1950-10-25", "end": "1950-11-05" },
+      "location": { "name": "평안남도 안주·운산 일대", "center": [40.0500, 125.7000] },
+      "zoom": { "desktop": 11, "mobile": 10 },
+      "thumbnail": "anju_pakchon",
+      "tag": "중공군 최초 개입",
+      "summary": "한국전쟁 사상 중공군의 첫 번째 대규모 개입. 운산에서 미 1기병사단 8기병연대가 포위 궤멸되며 전쟁의 판도가 바뀐 전투",
+      "result": "중공군/북한군 승리",
+      "casualties": { "UN": 2000, "CN_NK": 3000 }
+    }
+  ]
+}

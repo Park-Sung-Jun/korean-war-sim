@@ -1,0 +1,256 @@
+{
+  "id": "anju_pakchon",
+  "name_ko": "안주·박천·운산전투",
+  "name_en": "Battle of Unsan (Chinese First Phase Offensive)",
+  "period": { "start": "1950-10-25T06:00:00", "end": "1950-11-05T18:00:00" },
+  "map": {
+    "center": [40.0500, 125.7000],
+    "zoom": { "desktop": 11, "mobile": 10 },
+    "bounds": [[39.40, 125.30], [40.40, 126.20]]
+  },
+  "sides": {
+    "UN": { "color": "#2563EB", "label": "국군 / UN군" },
+    "CN": { "color": "#DC2626", "label": "중공군 (첫 개입)" },
+    "NK": { "color": "#7C3AED", "label": "북한군" }
+  },
+
+  "terrain_notes": [
+    { "name": "운산",      "pos": [40.1500, 125.7500], "desc": "국군 1사단·미 8기병연대 위치. 중공군 첫 대규모 포위 지점" },
+    { "name": "청천강",   "pos": [39.6000, 125.7000], "desc": "UN군 방어 재편 기준선. 이 이남으로 철수" },
+    { "name": "안주",     "pos": [39.6167, 125.6500], "desc": "청천강 하류 교통 요충" },
+    { "name": "박천",     "pos": [39.7017, 125.5825], "desc": "청천강 중류 방어 거점" },
+    { "name": "구장동",   "pos": [40.0167, 125.7333], "desc": "운산 남방. 중공군 포위망 형성 지점" },
+    { "name": "압록강",   "pos": [40.5000, 124.9000], "desc": "UN군 최북단 진출선. 중공군 개입 전 도달" }
+  ],
+
+  "units": [
+    {
+      "id": "roka_1div",      "name": "국군 1사단",           "name_en": "ROK 1st Division",
+      "side": "UN", "type": "infantry", "echelon": "사단",
+      "commander": "백선엽 준장",
+      "strength": 14000,
+      "note": "중공군 최초 접촉. 전술 후퇴로 피해 최소화"
+    },
+    {
+      "id": "roka_1div_15rgt", "name": "국군 1사단 15연대",  "name_en": "ROK 1st Div, 15th Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "최영희 대령",
+      "strength": 4000,
+      "mission": "운산 방면 선봉. 중공군과 첫 교전"
+    },
+    {
+      "id": "roka_1div_11rgt", "name": "국군 1사단 11연대",  "name_en": "ROK 1st Div, 11th Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "strength": 4000,
+      "mission": "운산 좌측방 방어"
+    },
+    {
+      "id": "roka_1div_12rgt", "name": "국군 1사단 12연대",  "name_en": "ROK 1st Div, 12th Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "strength": 4000,
+      "mission": "청천강 방어선 연결"
+    },
+    {
+      "id": "usa_1cav_div",    "name": "미 1기병사단",        "name_en": "1st Cavalry Division",
+      "side": "UN", "type": "infantry", "echelon": "사단",
+      "commander": "호바트 게이 소장",
+      "strength": 18000,
+      "equipment": ["M4A3 셔먼 전차", "M26 퍼싱 전차", "105mm 곡사포"]
+    },
+    {
+      "id": "usa_5cav_rgt",    "name": "미 5기병연대",        "name_en": "5th Cavalry Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "존 해리스 대령",
+      "strength": 4500,
+      "mission": "운산 서측 배치"
+    },
+    {
+      "id": "usa_7cav_rgt",    "name": "미 7기병연대",        "name_en": "7th Cavalry Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "strength": 4500,
+      "mission": "운산 남방 지원 배치"
+    },
+    {
+      "id": "usa_8cav_rgt",    "name": "미 8기병연대",        "name_en": "8th Cavalry Regiment",
+      "side": "UN", "type": "infantry", "echelon": "연대",
+      "commander": "레이먼드 팔머 대령",
+      "strength": 4500,
+      "equipment": ["M4A3 셔먼 전차", "105mm 곡사포"],
+      "note": "운산 정면 배치. 중공군에 포위되어 가장 큰 피해. 미군 역사상 최악의 포위전 중 하나"
+    },
+    {
+      "id": "usa_8cav_1bn",    "name": "미 8기병 1대대",     "name_en": "1/8 Cavalry",
+      "side": "UN", "type": "infantry", "echelon": "대대",
+      "commander": "제임스 패디 중령",
+      "strength": 1100,
+      "note": "운산 포위 시 전멸에 가까운 피해"
+    },
+    {
+      "id": "usa_8cav_3bn",    "name": "미 8기병 3대대",     "name_en": "3/8 Cavalry",
+      "side": "UN", "type": "infantry", "echelon": "대대",
+      "strength": 800,
+      "note": "구장동에서 완전 포위, 600명 중 200명만 탈출"
+    },
+    {
+      "id": "cn_13corps",      "name": "중공군 13병단",       "name_en": "PLA 13th Army Corps",
+      "side": "CN", "type": "infantry", "echelon": "군단",
+      "commander": "이천우 사령관",
+      "strength": 180000,
+      "note": "극비 야간 행군으로 압록강 도하. UN 정보망에 전혀 탐지되지 않음"
+    },
+    {
+      "id": "cn_39army",       "name": "중공군 39군",         "name_en": "PLA 39th Army",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "commander": "오신천 군단장",
+      "strength": 40000,
+      "equipment": ["PPSh-41", "경박격포", "75mm 무반동포"],
+      "mission": "운산 포위 주공. 미 8기병연대 포위"
+    },
+    {
+      "id": "cn_39_115div",    "name": "중공군 115사단",      "name_en": "PLA 115th Division",
+      "side": "CN", "type": "infantry", "echelon": "사단",
+      "strength": 10000,
+      "mission": "운산 남측 차단 — 미 8기병 퇴로 차단"
+    },
+    {
+      "id": "cn_39_116div",    "name": "중공군 116사단",      "name_en": "PLA 116th Division",
+      "side": "CN", "type": "infantry", "echelon": "사단",
+      "strength": 10000,
+      "mission": "운산 정면·서측 공격"
+    },
+    {
+      "id": "cn_40army",       "name": "중공군 40군",         "name_en": "PLA 40th Army",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "strength": 40000,
+      "mission": "국군 1사단 공격. 청천강 방면 차단"
+    },
+    {
+      "id": "nk_remnant",      "name": "북한군 잔존부대",     "name_en": "NK Remnant Forces",
+      "side": "NK", "type": "infantry", "echelon": "혼성",
+      "strength": 15000,
+      "mission": "중공군 협력 공격"
+    }
+  ],
+
+  "keyframes": [
+    {
+      "id": "kf1",
+      "datetime": "1950-10-25T06:00:00",
+      "label": "중공군 최초 접촉 — 국군 1사단",
+      "phase": "최초 접촉",
+      "description": "북진 중이던 국군 1사단 15연대가 운산 북방에서 미지의 적과 교전. 포로 심문 결과 중공군으로 확인. UN군 사령부는 처음에 의용군으로 과소평가. 역사적인 한국전쟁 중국 개입 시작.",
+      "event_type": "first_contact",
+      "units_on_map": [
+        { "unit_id": "roka_1div_15rgt","pos": [40.2500, 125.7800], "status": "battle",   "note": "운산 북방 40km. 미지의 적과 최초 교전" },
+        { "unit_id": "roka_1div_11rgt","pos": [40.2000, 125.7200], "status": "advancing","note": "압록강 방면 북진 중" },
+        { "unit_id": "usa_8cav_rgt",   "pos": [40.1500, 125.7500], "status": "advancing","note": "운산 방면 진격 중" },
+        { "unit_id": "usa_5cav_rgt",   "pos": [40.0500, 125.7000], "status": "advancing","note": "운산 서측 진격 중" },
+        { "unit_id": "cn_40army",      "pos": [40.4000, 125.8000], "status": "advancing","note": "야간 행군으로 남하 중. 완전 비노출" },
+        { "unit_id": "cn_39army",      "pos": [40.4000, 125.7000], "status": "advancing","note": "운산 포위 기동 개시. 야간 산악 이동" }
+      ],
+      "frontline": [
+        [40.2500, 125.5000], [40.3000, 125.7000], [40.2800, 125.9000]
+      ]
+    },
+    {
+      "id": "kf2",
+      "datetime": "1950-10-26T18:00:00",
+      "label": "운산 포위망 형성 개시",
+      "phase": "포위",
+      "description": "중공군 39군이 운산 주변에 포위망 형성 시작. 미 8기병연대와 국군 1사단이 운산에 집결해 있는 상황. 남측 퇴로인 구장동 방면을 116사단이 차단 기동.",
+      "event_type": "encirclement",
+      "units_on_map": [
+        { "unit_id": "usa_8cav_rgt",   "pos": [40.1500, 125.7500], "status": "defending","note": "운산 주둔. 포위망 형성 감지 못함" },
+        { "unit_id": "usa_8cav_1bn",   "pos": [40.1700, 125.7400], "status": "defending","note": "운산 북측 배치" },
+        { "unit_id": "usa_8cav_3bn",   "pos": [40.0800, 125.7400], "status": "defending","note": "구장동 방면 남측 배치" },
+        { "unit_id": "roka_1div_15rgt","pos": [40.1500, 125.7800], "status": "defending","note": "운산 동측 배치" },
+        { "unit_id": "usa_5cav_rgt",   "pos": [40.0000, 125.6800], "status": "standby", "note": "서측 예비" },
+        { "unit_id": "cn_39_116div",   "pos": [40.2500, 125.7200], "status": "advancing","note": "운산 서측·정면 포위 기동" },
+        { "unit_id": "cn_39_115div",   "pos": [40.0500, 125.7500], "status": "advancing","note": "구장동 남측 차단 기동 — 퇴로 차단" },
+        { "unit_id": "cn_40army",      "pos": [40.2000, 125.8500], "status": "advancing","note": "국군 1사단 동측 포위 기동" }
+      ],
+      "frontline": [
+        [40.1000, 125.5500], [40.2000, 125.7000], [40.1500, 125.8500]
+      ]
+    },
+    {
+      "id": "kf3",
+      "datetime": "1950-10-27T22:00:00",
+      "label": "미 8기병연대 포위 — 밤의 공격",
+      "phase": "포위",
+      "description": "중공군이 한국전쟁 특유의 '인해전술'과 나팔·꽹과리 소리로 야간 총공격. 미 8기병 1대대가 완전 포위. 통신 두절. 구장동에 있던 3대대도 포위됨. 공황 확산.",
+      "event_type": "assault",
+      "units_on_map": [
+        { "unit_id": "usa_8cav_1bn",   "pos": [40.1700, 125.7400], "status": "encircled","note": "완전 포위. 통신 두절. 야간 공격 격퇴 중" },
+        { "unit_id": "usa_8cav_3bn",   "pos": [40.0800, 125.7300], "status": "encircled","note": "구장동 포위. 600명 중 퇴로 차단됨" },
+        { "unit_id": "roka_1div",      "pos": [40.1000, 125.7800], "status": "retreating","note": "백선엽 결단으로 동측 탈출 개시" },
+        { "unit_id": "usa_5cav_rgt",   "pos": [39.9500, 125.6800], "status": "advancing","note": "8기병 구출 시도 역습 준비" },
+        { "unit_id": "cn_39_116div",   "pos": [40.2000, 125.7200], "status": "assault",  "note": "야간 인해전술. 나팔·꽹과리 심리전" },
+        { "unit_id": "cn_39_115div",   "pos": [40.0500, 125.7500], "status": "blocking", "note": "구장동 남측 완전 차단" }
+      ]
+    },
+    {
+      "id": "kf4",
+      "datetime": "1950-11-01T12:00:00",
+      "label": "미 8기병연대 궤멸 — 가장 암흑의 날",
+      "phase": "위기",
+      "description": "미 8기병 1대대 붕괴. 3대대 600명 중 200명만 탈출 성공. 미 5기병연대의 구출 시도 실패. 전차·포병 장비 다수 피격·유기. 미 기병사단 역사상 최대 패배. 한국전쟁 전환점.",
+      "event_type": "defeat",
+      "units_on_map": [
+        { "unit_id": "usa_8cav_1bn",   "pos": [40.1700, 125.7400], "status": "destroyed","note": "대부분 전사·포로. 소수만 탈출" },
+        { "unit_id": "usa_8cav_3bn",   "pos": [40.0800, 125.7300], "status": "destroyed","note": "600명 중 200명 탈출. 전차·포 유기" },
+        { "unit_id": "usa_5cav_rgt",   "pos": [40.0000, 125.7000], "status": "retreating","note": "구출 실패. 자신도 위험하여 남방 철수" },
+        { "unit_id": "usa_7cav_rgt",   "pos": [39.8000, 125.7200], "status": "retreating","note": "포위 위협으로 청천강 방면 철수" },
+        { "unit_id": "roka_1div",      "pos": [39.9000, 125.8000], "status": "retreating","note": "동측으로 탈출 성공. 청천강 이남 재편성" },
+        { "unit_id": "cn_39army",      "pos": [40.1500, 125.7500], "status": "advancing","note": "운산 완전 점령. 남방 추격 개시" },
+        { "unit_id": "cn_40army",      "pos": [40.0000, 125.9000], "status": "advancing","note": "국군 추격 중" }
+      ],
+      "frontline": [
+        [39.8000, 125.5000], [39.9000, 125.7000], [39.8500, 125.9000]
+      ]
+    },
+    {
+      "id": "kf5",
+      "datetime": "1950-11-03T06:00:00",
+      "label": "UN군 청천강 이남 철수",
+      "phase": "철수",
+      "description": "UN군 전체 8군이 청천강 이남으로 철수 명령. 맥아더가 압록강 직전에서 청천강으로 물러남. 중공군이 돌연 공세를 멈추고 잠적. 이 휴지기가 UN군에게는 수수께끼였으나 중공군의 보급선 연장을 위한 의도적 후퇴임이 훗날 밝혀짐.",
+      "event_type": "retreat",
+      "units_on_map": [
+        { "unit_id": "usa_1cav_div",   "pos": [39.6500, 125.8000], "status": "retreating","note": "청천강 이남 재편성" },
+        { "unit_id": "roka_1div",      "pos": [39.7000, 125.8500], "status": "retreating","note": "청천강 이남 집결" },
+        { "unit_id": "cn_39army",      "pos": [40.1000, 125.7500], "status": "standby",   "note": "추격 돌연 중단. 잠적. 의도적 후퇴 준비" },
+        { "unit_id": "cn_40army",      "pos": [40.0500, 125.9000], "status": "standby",   "note": "공세 중단. 보급선 정비" }
+      ],
+      "frontline": [
+        [39.6000, 125.3000], [39.6500, 125.7000], [39.6000, 126.0000]
+      ]
+    },
+    {
+      "id": "kf6",
+      "datetime": "1950-11-05T18:00:00",
+      "label": "전선 교착 — 2차 공세 준비",
+      "phase": "작전 종료",
+      "description": "중공군 1차 공세 종료. UN군은 '중국 의용군의 일부'로 과소평가. 맥아더가 '크리스마스 전 종전' 언급. 그러나 중공군은 압록강 이남에서 30만 병력을 은밀히 집결시키는 중(11월 25일 2차 공세 준비).",
+      "event_type": "stalemate",
+      "units_on_map": [
+        { "unit_id": "usa_1cav_div",   "pos": [39.7000, 125.7500], "status": "defending","note": "청천강 방어선 구축" },
+        { "unit_id": "roka_1div",      "pos": [39.7500, 125.8000], "status": "defending","note": "청천강 이남 재편성 완료" },
+        { "unit_id": "cn_13corps",     "pos": [40.5000, 125.5000], "status": "standby",  "note": "압록강 이남 은밀 집결. 30만 명 숨김" }
+      ],
+      "frontline": [
+        [39.6000, 125.2000], [39.6500, 125.7000], [39.7000, 126.1000]
+      ]
+    }
+  ],
+
+  "result": {
+    "outcome": "중공군/북한군 전술적 승리",
+    "summary": "미 8기병 연대 궤멸. 중공군 개입 확인. 전쟁 판도 완전 전환.",
+    "casualties": {
+      "UN":  { "killed": 600, "wounded": 1200, "missing": 500, "equipment_lost": "전차 12대, 야포 35문" },
+      "CN_NK": { "killed": 1700, "wounded": 3500 }
+    },
+    "strategic_impact": "UN군 압록강 진출 저지. 한국전쟁이 새로운 전쟁으로 변모. 장진호전투·1.4후퇴의 전주곡."
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "paro_lake",
+  "name_ko": "파로호전투",
+  "name_en": "Battle of Hwacheon (Paro Lake)",
+  "period": { "start": "1951-05-20T06:00:00", "end": "1951-05-27T18:00:00" },
+  "map": {
+    "center": [38.0833, 127.7167],
+    "zoom": { "desktop": 12, "mobile": 11 },
+    "bounds": [[37.90, 127.50], [38.30, 127.95]]
+  },
+  "sides": {
+    "KOR": { "color": "#2563EB", "label": "국군 6사단" },
+    "CN":  { "color": "#DC2626", "label": "중공군 63군·64군" }
+  },
+
+  "terrain_notes": [
+    { "name": "파로호(화천댐)",   "pos": [38.0833, 127.7167], "desc": "화천댐 북쪽 저수지. 이승만이 '오랑캐를 깨뜨린 호수'라 하여 파로호로 명명" },
+    { "name": "화천",            "pos": [38.1011, 127.7078], "desc": "화천읍. 중공군 집결 거점" },
+    { "name": "오음산(1128m)",   "pos": [38.0500, 127.6500], "desc": "서측 주요 고지. 7연대 공격축선" },
+    { "name": "두타연",          "pos": [38.1500, 127.6800], "desc": "파로호 북측. 중공군 퇴로 차단 지점" },
+    { "name": "양구",            "pos": [38.1042, 127.9894], "desc": "동측 방면. 19연대 공격축선" }
+  ],
+
+  "units": [
+    {
+      "id": "roka_6div",      "name": "국군 6사단",           "name_en": "ROK 6th Division",
+      "side": "KOR", "type": "infantry", "echelon": "사단",
+      "commander": "장도영 준장",
+      "strength": 16000,
+      "equipment": ["M1 개런드", "M2 중기관총", "105mm 곡사포", "M4A3 셔먼 전차"],
+      "note": "이승만 대통령 특명 수행. '파로호' 명명의 주역"
+    },
+    {
+      "id": "roka_2rgt",      "name": "국군 6사단 2연대",     "name_en": "ROK 6th Div, 2nd Regiment",
+      "side": "KOR", "type": "infantry", "echelon": "연대",
+      "commander": "박노규 대령",
+      "strength": 4500,
+      "mission": "화천 정면 중앙 공격"
+    },
+    {
+      "id": "roka_7rgt",      "name": "국군 6사단 7연대",     "name_en": "ROK 6th Div, 7th Regiment",
+      "side": "KOR", "type": "infantry", "echelon": "연대",
+      "commander": "김 대령",
+      "strength": 4500,
+      "mission": "파로호 서측 오음산 공격축선"
+    },
+    {
+      "id": "roka_19rgt",     "name": "국군 6사단 19연대",    "name_en": "ROK 6th Div, 19th Regiment",
+      "side": "KOR", "type": "infantry", "echelon": "연대",
+      "commander": "이 대령",
+      "strength": 4500,
+      "mission": "파로호 동측 양구 방면 공격"
+    },
+    {
+      "id": "roka_6arty",     "name": "국군 6사단 포병",      "name_en": "ROK 6th Div Artillery",
+      "side": "KOR", "type": "artillery", "echelon": "대대",
+      "strength": 800,
+      "equipment": ["105mm 곡사포 18문", "155mm 곡사포 6문"],
+      "mission": "전 방면 포병 지원"
+    },
+    {
+      "id": "usa_7div_sup",   "name": "미 7사단 (지원)",      "name_en": "US 7th Infantry Division (support)",
+      "side": "KOR", "type": "infantry", "echelon": "사단",
+      "commander": "클로드 페렌보 소장",
+      "strength": 8000,
+      "mission": "국군 6사단 우측방 엄호 및 중공군 도주로 차단"
+    },
+    {
+      "id": "cn_63army",      "name": "중공군 63군",          "name_en": "PLA 63rd Army",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "commander": "부숭비 군단장",
+      "strength": 40000,
+      "equipment": ["PPSh-41", "경박격포", "75mm 무반동포"],
+      "mission": "파로호 서측·북측 방어. 5차 공세 후 탈진 상태",
+      "note": "5차 공세(춘계공세) 실패로 병력·보급 고갈"
+    },
+    {
+      "id": "cn_63_187div",   "name": "중공군 63군 187사단",  "name_en": "PLA 63rd Army, 187th Division",
+      "side": "CN", "type": "infantry", "echelon": "사단",
+      "strength": 10000,
+      "mission": "오음산 방어"
+    },
+    {
+      "id": "cn_63_188div",   "name": "중공군 63군 188사단",  "name_en": "PLA 63rd Army, 188th Division",
+      "side": "CN", "type": "infantry", "echelon": "사단",
+      "strength": 10000,
+      "mission": "화천 정면 방어"
+    },
+    {
+      "id": "cn_63_189div",   "name": "중공군 63군 189사단",  "name_en": "PLA 63rd Army, 189th Division",
+      "side": "CN", "type": "infantry", "echelon": "사단",
+      "strength": 10000,
+      "mission": "파로호 북측 방어"
+    },
+    {
+      "id": "cn_64army",      "name": "중공군 64군(일부)",    "name_en": "PLA 64th Army (det.)",
+      "side": "CN", "type": "infantry", "echelon": "군",
+      "strength": 15000,
+      "mission": "파로호 동측 방어 지원"
+    }
+  ],
+
+  "keyframes": [
+    {
+      "id": "kf1",
+      "datetime": "1951-05-20T06:00:00",
+      "label": "국군 6사단 총공세 개시",
+      "phase": "공세 개시",
+      "description": "춘계공세(5차 공세)를 격퇴한 국군 6사단이 이승만 대통령 특명으로 역공 개시. 3개 연대가 파로호 사방에서 동시 공격. 탈진·보급 부족한 중공군 63군이 방어선 구축 중.",
+      "event_type": "assault",
+      "units_on_map": [
+        { "unit_id": "roka_7rgt",    "pos": [37.9800, 127.6400], "status": "advancing",  "note": "오음산 방면 서측 공격 개시" },
+        { "unit_id": "roka_2rgt",    "pos": [37.9900, 127.7000], "status": "advancing",  "note": "화천 정면 중앙 공격" },
+        { "unit_id": "roka_19rgt",   "pos": [38.0000, 127.8000], "status": "advancing",  "note": "동측 양구 방면 공격" },
+        { "unit_id": "roka_6arty",   "pos": [37.9500, 127.7000], "status": "firing",     "note": "공세 지원 집중 포격" },
+        { "unit_id": "usa_7div_sup", "pos": [38.0000, 127.8500], "status": "advancing",  "note": "우측방 엄호 기동" },
+        { "unit_id": "cn_63_187div", "pos": [38.0200, 127.6500], "status": "defending",  "note": "오음산 방어. 탈진 상태" },
+        { "unit_id": "cn_63_188div", "pos": [38.0500, 127.7000], "status": "defending",  "note": "화천 정면 방어" },
+        { "unit_id": "cn_63_189div", "pos": [38.1000, 127.7200], "status": "defending",  "note": "파로호 북측 방어" }
+      ],
+      "frontline": [
+        [38.0000, 127.5800], [38.0100, 127.6500], [38.0200, 127.7200],
+        [38.0100, 127.8000], [38.0000, 127.8500]
+      ]
+    },
+    {
+      "id": "kf2",
+      "datetime": "1951-05-21T18:00:00",
+      "label": "파로호 북측 진출 — 포위망 형성",
+      "phase": "포위 기동",
+      "description": "국군 7연대가 오음산 점령 후 파로호 서안을 따라 북상. 19연대가 동측에서 북상해 중공군 퇴로를 위협. 중공군 63군이 파로호 북측에 고립되기 시작.",
+      "event_type": "advance",
+      "units_on_map": [
+        { "unit_id": "roka_7rgt",    "pos": [38.0400, 127.6600], "status": "advancing",  "note": "오음산 점령 후 파로호 서안 북상" },
+        { "unit_id": "roka_2rgt",    "pos": [38.0600, 127.7100], "status": "advancing",  "note": "화천 외곽 돌파, 파로호 방면 진격" },
+        { "unit_id": "roka_19rgt",   "pos": [38.0500, 127.8200], "status": "advancing",  "note": "동측 우회 기동, 퇴로 차단 중" },
+        { "unit_id": "usa_7div_sup", "pos": [38.0400, 127.8800], "status": "advancing",  "note": "동측 차단선 강화" },
+        { "unit_id": "cn_63_187div", "pos": [38.0600, 127.6700], "status": "retreating", "note": "오음산 탈취당함. 후퇴 중" },
+        { "unit_id": "cn_63_188div", "pos": [38.0900, 127.7300], "status": "retreating", "note": "화천 이탈. 파로호 북측으로 집결" },
+        { "unit_id": "cn_63_189div", "pos": [38.1200, 127.7000], "status": "defending",  "note": "파로호 북측 방어. 퇴로 위협 감지" }
+      ],
+      "frontline": [
+        [38.0400, 127.5900], [38.0600, 127.6700], [38.0700, 127.7500],
+        [38.0600, 127.8300], [38.0500, 127.9000]
+      ]
+    },
+    {
+      "id": "kf3",
+      "datetime": "1951-05-23T06:00:00",
+      "label": "중공군 포위 완성 — 퇴로 차단",
+      "phase": "포위",
+      "description": "국군 6사단 3개 연대가 파로호 북측에서 중공군 63군을 완전 포위. 미 7사단이 동측 차단. 중공군 4만여 명이 보급 없이 산악에 고립. 대규모 투항 시작.",
+      "event_type": "encirclement",
+      "units_on_map": [
+        { "unit_id": "roka_7rgt",    "pos": [38.1200, 127.6600], "status": "encircling", "note": "파로호 서안 북측 차단 완료" },
+        { "unit_id": "roka_2rgt",    "pos": [38.1200, 127.7200], "status": "encircling", "note": "파로호 북측 직접 압박" },
+        { "unit_id": "roka_19rgt",   "pos": [38.1100, 127.8000], "status": "encircling", "note": "동북측 차단 완료" },
+        { "unit_id": "usa_7div_sup", "pos": [38.0800, 127.8800], "status": "blocking",   "note": "동측 완전 차단" },
+        { "unit_id": "cn_63army",    "pos": [38.1500, 127.7200], "status": "encircled",  "note": "4만 명 파로호 북측 고립. 투항 속출" },
+        { "unit_id": "cn_64army",    "pos": [38.1000, 127.9000], "status": "retreating", "note": "포위 돌파 시도 실패, 분산 패주" }
+      ],
+      "frontline": [
+        [38.1100, 127.6200], [38.1500, 127.6800], [38.1700, 127.7400],
+        [38.1500, 127.8000], [38.1000, 127.8500]
+      ]
+    },
+    {
+      "id": "kf4",
+      "datetime": "1951-05-23T18:00:00",
+      "label": "섬멸전 — 대규모 포로",
+      "phase": "섬멸",
+      "description": "포위된 중공군 63군에 대한 총공격. 보급 없이 굶주린 병력이 대거 투항. 항공기·포병이 도주로를 차단하며 집중 공격. 사흘간 2만4천 명 사살, 포로 5천여 명.",
+      "event_type": "battle",
+      "units_on_map": [
+        { "unit_id": "roka_6div",    "pos": [38.1200, 127.7200], "status": "assault",    "note": "포위망 조이며 섬멸전 실시" },
+        { "unit_id": "roka_6arty",   "pos": [38.0500, 127.7000], "status": "firing",     "note": "포위된 중공군 집중 포격" },
+        { "unit_id": "usa_7div_sup", "pos": [38.1000, 127.8800], "status": "blocking",   "note": "도주로 완전 차단" },
+        { "unit_id": "cn_63army",    "pos": [38.1500, 127.7200], "status": "destroyed",  "note": "포위 섬멸. 2만4천 사살, 5천 포로" }
+      ]
+    },
+    {
+      "id": "kf5",
+      "datetime": "1951-05-27T18:00:00",
+      "label": "파로호 작전 종료 — 이승만 명명",
+      "phase": "작전 종료",
+      "description": "이승만 대통령이 전승 기념 현장 방문. '오랑캐를 깨뜨린 호수'라는 뜻의 파로호(破虜湖)로 명명. 국군 6사단이 중공군 63군을 사실상 전투 불능화.",
+      "event_type": "victory",
+      "units_on_map": [
+        { "unit_id": "roka_6div",    "pos": [38.0833, 127.7167], "status": "securing",   "note": "파로호 일대 완전 확보. 이승만 대통령 방문" },
+        { "unit_id": "cn_63army",    "pos": [38.2000, 127.6500], "status": "retreating", "note": "잔존병 패주. 63군 전투력 완전 소진" }
+      ],
+      "highlight_positions": [
+        { "label": "파로호(破虜湖)", "pos": [38.0833, 127.7167], "icon": "victory" }
+      ]
+    }
+  ],
+
+  "result": {
+    "outcome": "국군 대승",
+    "summary": "중공군 63군 사실상 궤멸. 한국전쟁 최대 규모 섬멸전 중 하나.",
+    "casualties": {
+      "ROK": { "killed": 1000, "wounded": 2000 },
+      "CN":  { "killed": 24000, "captured": 5000 }
+    },
+    "strategic_impact": "중공군 파로호 집결군 궤멸로 UN군 북방 방어선 확보. 현 휴전선 인근까지 전선 북진."
+  }
+}

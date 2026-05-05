@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OPERATIONS ATLAS — 한국전쟁 작전 브리핑</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Pretendard:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#E8E0CC;
+  --surf:#F5EFDC;
+  --surf2:#DFD5BC;
+  --surf3:#CFC4A4;
+  --ink:#2C2A24;
+  --ink2:#3D3A2E;
+  --bord:#5A4D2F;
+  --bord2:#8C7E5F;
+  --hair:#B5A98A;
+  --txt:#1F1A0F;
+  --txt2:#5A4F38;
+  --txt3:#8C7E5F;
+  --cream:#EDE3C8;
+  --cream2:#FAF4DF;
+  --navy:#1E3A5F;
+  --olive:#5C5D38;
+  --stamp:#9A1F1F;
+  --un:#1E40AF;
+  --nk:#8B1A1A;
+  --cn:#8B3F1F;
+  --hd:60px;
+  --tl:104px;
+  --serif:'Noto Serif KR', 'Times New Roman', serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono','Consolas',monospace;
+}
+html,body{height:100%;overflow:hidden;font-family:var(--sans);background:var(--bg);color:var(--txt);font-size:15px}
+
+/* Paper grain overlays */
+.paper{
+  background-color:var(--surf);
+  background-image:
+    linear-gradient(to right, rgba(90,77,47,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90,77,47,.04) 1px, transparent 1px),
+    radial-gradient(rgba(90,77,47,.05) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 4px 4px;
+  background-position: 0 0, 0 0, 0 0;
+}
+.parchment{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(90,77,47,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90,77,47,.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ══════════════════ SELECT SCREEN ══════════════════ */
+#sel{position:absolute;inset:0;overflow-y:auto;background:var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(90,77,47,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90,77,47,.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding:0;display:flex;flex-direction:column}
+
+.sel-bar{background:var(--ink);color:var(--cream);padding:10px 20px;display:flex;align-items:center;gap:14px;border-bottom:3px double var(--bord);font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.sel-bar .dot{width:8px;height:8px;background:var(--stamp);border-radius:50%;box-shadow:0 0 6px var(--stamp)}
+.sel-bar .sp{flex:1}
+.sel-bar .ts{opacity:.7}
+
+#sel-hd{padding:42px 32px 24px;max-width:1100px;margin:0 auto;width:100%;position:relative}
+#sel-hd .serial{position:absolute;top:18px;left:32px;font-family:var(--mono);font-size:10px;color:var(--txt3);letter-spacing:1.5px}
+#sel-hd .stamp{position:absolute;top:30px;right:32px;border:2px solid var(--stamp);color:var(--stamp);padding:6px 14px;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:2px;transform:rotate(-3deg);background:rgba(154,31,31,.04);text-align:center;line-height:1.4}
+#sel-hd .stamp small{display:block;font-size:8px;letter-spacing:1px;opacity:.85;font-weight:500}
+#sel-hd .ko{font-family:var(--serif);font-size:38px;font-weight:900;color:var(--ink);letter-spacing:-.5px;line-height:1.1;margin-bottom:6px}
+#sel-hd .en{font-family:var(--mono);font-size:13px;color:var(--txt2);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+#sel-hd .rule{height:0;border-top:2px solid var(--bord);position:relative;margin-bottom:6px}
+#sel-hd .rule::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--bord)}
+#sel-hd .meta{display:flex;gap:24px;font-family:var(--mono);font-size:11px;color:var(--txt2);letter-spacing:1px;text-transform:uppercase;margin-top:10px}
+#sel-hd .meta b{color:var(--ink);font-weight:700;margin-left:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;width:100%;max-width:1100px;margin:0 auto;padding:0 32px 64px}
+
+.card{background:var(--surf);border:1.5px solid var(--bord);position:relative;cursor:pointer;
+  box-shadow:2px 3px 0 var(--bord2),5px 7px 14px rgba(44,42,36,.18);
+  transition:transform .25s ease, box-shadow .25s ease;
+  background-image:
+    linear-gradient(to right, rgba(90,77,47,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90,77,47,.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.card:hover{transform:translate(-2px,-3px);box-shadow:4px 6px 0 var(--bord2),9px 12px 22px rgba(44,42,36,.25)}
+.card:active{transform:translate(0,0);box-shadow:1px 2px 0 var(--bord2),3px 4px 10px rgba(44,42,36,.18)}
+
+.cfile{position:absolute;top:8px;right:10px;font-family:var(--mono);font-size:9px;color:var(--txt3);letter-spacing:1.5px}
+.cstamp{position:absolute;top:14px;right:14px;border:1.5px solid var(--stamp);color:var(--stamp);padding:3px 8px;font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:1.5px;transform:rotate(4deg);background:rgba(154,31,31,.06)}
+.cstamp.win{border-color:var(--olive);color:var(--olive);background:rgba(92,93,56,.06)}
+.cstamp.draw{border-color:var(--txt2);color:var(--txt2);background:rgba(90,79,56,.06)}
+
+.chead{background:var(--ink);color:var(--cream);padding:12px 18px 10px;border-bottom:1px solid var(--bord);position:relative}
+.chead .ko{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.3px}
+.chead .en{font-family:var(--mono);font-size:10px;color:#bdb38d;letter-spacing:2.5px;text-transform:uppercase;margin-top:2px}
+
+.cbody{padding:14px 18px 18px}
+.cmeta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-bottom:12px;font-size:12px;font-family:var(--mono);color:var(--txt2);border-bottom:1px dashed var(--bord2);padding-bottom:10px;line-height:1.6}
+.cmeta b{color:var(--ink);font-weight:700;letter-spacing:1px}
+.cdesc{font-size:13px;color:var(--txt);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cflags{display:flex;gap:5px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--bord2);align-items:center;font-family:var(--mono);font-size:10px;color:var(--txt3);letter-spacing:1px}
+.cflags .fi{width:18px;height:13px;border:1px solid var(--bord2)}
+
+/* ══════════════════ SIM ══════════════════ */
+#sim{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+
+/* Header — typewriter title bar */
+#hd{height:var(--hd);flex-shrink:0;background:var(--ink);color:var(--cream);
+  border-bottom:3px double var(--bord);
+  display:flex;align-items:center;gap:14px;padding:0 18px;z-index:1000;
+  position:relative}
+#hd::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:repeating-linear-gradient(90deg, var(--bord) 0 6px, transparent 6px 12px)}
+
+#btn-back{background:transparent;border:1.5px solid var(--cream);color:var(--cream);padding:7px 14px;cursor:pointer;font-size:11px;font-weight:600;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:background .15s}
+#btn-back:hover{background:var(--cream);color:var(--ink)}
+
+#stitle{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+#sname{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--cream);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;line-height:1.15}
+#speriod{font-family:var(--mono);font-size:10px;color:#c7bd92;letter-spacing:2px;margin-top:1px}
+
+#hd-stamp{border:1.5px solid var(--stamp);color:#ff6b6b;padding:4px 10px;font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:2px;transform:rotate(-2deg);background:rgba(154,31,31,.12);flex-shrink:0;line-height:1.3;text-align:center}
+#hd-stamp small{display:block;font-size:7px;opacity:.8;letter-spacing:1px;font-weight:500}
+
+.hbtn{background:transparent;border:1.5px solid var(--bord2);color:var(--cream);padding:7px 12px;cursor:pointer;font-size:11px;font-weight:600;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:background .15s,border-color .15s}
+.hbtn:hover{background:var(--bord2);color:var(--ink);border-color:var(--cream)}
+
+/* Map area */
+#maparea{flex:1;position:relative;overflow:hidden;background:var(--ink)}
+#map{width:100%;height:100%}
+
+/* Sheet number */
+#sheetno{position:absolute;top:10px;left:60px;z-index:500;font-family:var(--mono);font-size:10px;color:rgba(245,239,220,.55);letter-spacing:2px;text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
+
+/* Tile switcher — file tabs */
+#tile-switcher{position:absolute;top:12px;right:12px;z-index:500;display:flex;background:var(--ink);border:1.5px solid var(--bord);padding:0;font-family:var(--mono);box-shadow:2px 3px 0 var(--bord),0 4px 12px rgba(0,0,0,.25)}
+.tbtn{padding:7px 12px;border:none;border-right:1px solid var(--bord);background:transparent;color:#c7bd92;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap;letter-spacing:1.5px;text-transform:uppercase;transition:background .15s,color .15s;font-family:inherit}
+.tbtn:last-child{border-right:none}
+.tbtn:hover{background:var(--bord);color:var(--cream)}
+.tbtn.ton{background:var(--cream);color:var(--ink);font-weight:700}
+
+/* Map nav buttons */
+#mc{position:absolute;top:62px;right:12px;display:flex;flex-direction:column;gap:4px;z-index:500}
+.mcbtn{width:38px;height:38px;background:var(--ink);border:1.5px solid var(--bord);color:var(--cream);cursor:pointer;font-size:16px;font-weight:700;font-family:var(--mono);display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--bord);transition:background .15s}
+.mcbtn:hover{background:var(--bord);color:var(--cream2)}
+
+/* Compass */
+#compass{position:absolute;bottom:18px;right:18px;width:72px;height:72px;z-index:500;pointer-events:none;opacity:.85;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+
+/* Units drawer */
+#udrawer{position:absolute;top:0;left:0;bottom:0;width:280px;
+  background:var(--surf);
+  background-image:
+    linear-gradient(to right, rgba(90,77,47,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90,77,47,.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-right:2px solid var(--bord);box-shadow:5px 0 18px rgba(0,0,0,.3);
+  display:flex;flex-direction:column;z-index:600;
+  transform:translateX(-100%);transition:transform .3s ease}
+#udrawer.open{transform:translateX(0)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:2px solid var(--bord);font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:2px;flex-shrink:0;background:var(--ink);color:var(--cream)}
+.dhead .lbl{display:flex;align-items:center;gap:8px}
+.dhead .lbl::before{content:"";display:block;width:8px;height:8px;background:var(--stamp);border-radius:50%}
+.dclose{cursor:pointer;font-size:18px;line-height:1;color:var(--cream);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bord2);font-family:var(--mono)}
+.dclose:hover{background:var(--bord2);color:var(--ink)}
+#ulist{overflow-y:auto;flex:1}
+.ssep{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cream);padding:8px 16px;letter-spacing:2px;text-transform:uppercase;background:var(--ink2);border-bottom:1px solid var(--bord);border-top:1px solid var(--bord);display:flex;align-items:center;gap:8px}
+.ssep .fi{width:16px;height:11px;border:1px solid #6a604a}
+.uitem{padding:10px 14px;border-bottom:1px solid var(--hair);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .15s}
+.uitem:hover{background:var(--surf2)}
+.uitem.on{background:var(--cream2);border-left:3px solid var(--stamp)}
+.ufl{flex-shrink:0;width:18px;height:13px;border:1px solid var(--bord2)}
+.ufl.empty{background:var(--surf2)}
+.ubadge{flex-shrink:0;width:30px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;font-family:var(--mono);border:1px solid rgba(0,0,0,.2)}
+.ubadge.UN,.ubadge.KOR{background:var(--un)}
+.ubadge.NK{background:var(--nk)}
+.ubadge.CN{background:var(--cn)}
+.uinfo{min-width:0;flex:1}
+.uname{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.usub{font-family:var(--mono);font-size:10px;color:var(--txt3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px}
+
+/* Event card — document field report */
+#evcard{position:absolute;top:62px;right:12px;margin-top:42px;width:clamp(320px,30vw,380px);max-height:calc(100% - 130px);
+  background:var(--surf);border:2px solid var(--bord);
+  box-shadow:3px 4px 0 var(--bord2),6px 10px 22px rgba(0,0,0,.3);
+  z-index:500;display:flex;flex-direction:column;
+  transition:opacity .3s ease, border-color .3s ease;
+  background-image:
+    linear-gradient(to right, rgba(90,77,47,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90,77,47,.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+#evcard.urgent{border-color:var(--stamp);box-shadow:3px 4px 0 #c44a4a,6px 10px 24px rgba(154,31,31,.4)}
+#evphase{height:5px;width:100%;transition:background .8s ease}
+#evhead{padding:10px 14px 8px;background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:2px solid var(--bord);user-select:none}
+#evhead .ehleft{flex:1;min-width:0}
+#evhead .filelbl{font-family:var(--mono);font-size:9px;color:#c7bd92;letter-spacing:2px;text-transform:uppercase}
+#evhead .doctitle{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--cream);margin-top:1px;letter-spacing:.3px}
+#evtype{font-family:var(--mono);font-size:9px;font-weight:700;padding:4px 8px;border:1.5px solid currentColor;letter-spacing:1.5px;text-transform:uppercase;flex-shrink:0;line-height:1}
+#evarr{color:var(--cream);font-size:12px;flex-shrink:0;font-family:var(--mono)}
+
+#evbody{padding:0;overflow-y:auto;transition:opacity .3s ease;flex:1}
+#evbody.fading{opacity:0}
+
+.esec{padding:10px 14px;border-bottom:1px dashed var(--bord2)}
+.esec:last-child{border-bottom:none}
+.esec-hd{font-family:var(--mono);font-size:9px;font-weight:700;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.esec-hd::before{content:"§";color:var(--stamp);font-weight:900;font-family:var(--serif);font-size:13px}
+
+.edt{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.5px;line-height:1.2}
+.edtsub{font-family:var(--mono);font-size:10px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.ephase{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--olive);background:rgba(92,93,56,.12);border:1px solid var(--olive);padding:2px 8px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px}
+.etitle{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);line-height:1.35;margin-top:4px}
+
+.edesc{font-size:12.5px;color:var(--txt);line-height:1.75;letter-spacing:-.1px}
+
+.etl{list-style:none;padding:0;margin:0}
+.etl li{font-family:var(--mono);font-size:11px;color:var(--txt);line-height:1.5;padding:3px 0 3px 14px;position:relative;border-bottom:1px dotted var(--hair)}
+.etl li:last-child{border-bottom:none}
+.etl li::before{content:"▸";position:absolute;left:0;color:var(--stamp);font-size:10px}
+
+.eunits{display:flex;flex-direction:column;gap:5px}
+.eurow{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 6px;background:rgba(255,255,255,.3);border-left:2px solid}
+.eurow.UN,.eurow.KOR{border-color:var(--un)}
+.eurow.NK{border-color:var(--nk)}
+.eurow.CN{border-color:var(--cn)}
+.eurow .fi{flex-shrink:0;width:16px;height:11px;border:1px solid var(--bord2)}
+.eurow .fi-empty{flex-shrink:0;width:16px;height:11px;background:var(--surf2);border:1px solid var(--bord2)}
+.eurow .un-name{flex:1;color:var(--txt);font-weight:500;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eurow .un-st{font-family:var(--mono);font-size:8.5px;font-weight:700;padding:2px 5px;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor;flex-shrink:0;line-height:1}
+
+.ecas{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:var(--mono);font-size:11px}
+.ecas div{padding:6px 8px;border:1px solid var(--bord2);background:rgba(255,255,255,.3)}
+.ecas .lbl{font-size:8.5px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.ecas .v{font-size:14px;font-weight:700;color:var(--ink)}
+
+.ecmd{font-size:11.5px;color:var(--txt);line-height:1.6}
+.ecmd .one{padding:2px 0;border-bottom:1px dotted var(--hair)}
+.ecmd .one:last-child{border-bottom:none}
+
+.enote{font-family:var(--serif);font-size:11.5px;color:var(--txt);line-height:1.65;font-style:italic;background:rgba(154,31,31,.05);border-left:3px solid var(--stamp);padding:7px 10px}
+
+.ewx{font-family:var(--mono);font-size:11px;color:var(--txt2);letter-spacing:.3px}
+
+/* Result banner */
+#resbanner{display:none;position:absolute;top:80px;left:50%;transform:translateX(-50%);background:var(--cream2);border:3px double var(--stamp);padding:10px 22px;font-family:var(--serif);font-size:14px;color:var(--ink);box-shadow:3px 4px 0 var(--bord2),0 6px 20px rgba(0,0,0,.3);z-index:700;white-space:nowrap;text-align:center;letter-spacing:.3px}
+#resbanner strong{font-weight:900;color:var(--stamp);letter-spacing:1px}
+
+/* Legend */
+#legend{position:absolute;bottom:18px;left:18px;background:var(--surf);border:2px solid var(--bord);padding:10px 14px;z-index:500;font-size:11px;box-shadow:2px 3px 0 var(--bord2),0 4px 12px rgba(0,0,0,.25);font-family:var(--mono)}
+.lt{font-weight:700;color:var(--ink);margin-bottom:6px;font-size:10px;text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid var(--bord);padding-bottom:4px}
+.lr{display:flex;align-items:center;gap:7px;margin-bottom:3px;color:var(--txt2);letter-spacing:.5px}
+.ld{width:14px;height:11px;flex-shrink:0;border:1px solid}
+
+/* Timeline */
+#tl{height:var(--tl);flex-shrink:0;background:var(--ink);color:var(--cream);
+  border-top:3px double var(--bord);
+  padding:10px 20px 8px;display:flex;flex-direction:column;gap:8px;z-index:500}
+#tlrow{display:flex;align-items:center;gap:14px}
+#tldt{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--cream);white-space:nowrap;letter-spacing:1.5px}
+#tllbl{font-family:var(--serif);font-size:13px;color:#d6cd9d;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px;font-weight:500}
+.tlnav{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.tlbtn{width:36px;height:36px;background:transparent;border:1.5px solid var(--bord2);color:var(--cream);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mono);transition:background .15s}
+.tlbtn:hover{background:var(--bord2);color:var(--ink)}
+.tlbtn.on{background:var(--stamp);color:var(--cream);border-color:var(--stamp)}
+#spd{background:transparent;border:1.5px solid var(--bord2);color:var(--cream);padding:0 10px;height:36px;font-size:11px;cursor:pointer;font-family:var(--mono);letter-spacing:1px}
+#spd option{background:var(--ink);color:var(--cream)}
+#tlslider{width:100%;-webkit-appearance:none;appearance:none;height:5px;background:var(--bord);outline:none;cursor:pointer;border:1px solid var(--bord2)}
+#tlslider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--stamp);cursor:pointer;border:2px solid var(--cream);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#tlslider::-moz-range-thumb{width:18px;height:18px;background:var(--stamp);cursor:pointer;border:2px solid var(--cream)}
+#tlticks{display:flex;justify-content:space-between}
+.tick{font-family:var(--mono);font-size:10px;color:#a89e72;text-align:center;flex:1;cursor:pointer;padding:2px 0;letter-spacing:1px}
+.tick:hover{color:var(--cream)}
+.tick.on{color:var(--cream2);font-weight:700;text-shadow:0 0 4px rgba(255,235,180,.4)}
+
+/* ══════════════════ MARKERS ══════════════════ */
+.leaflet-marker-icon{
+  transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.8s ease !important;
+}
+.um{display:flex;flex-direction:column;align-items:center;cursor:pointer;filter:drop-shadow(1px 2px 3px rgba(0,0,0,.55))}
+.umbox{
+  border:2px solid;
+  border-radius:2px;
+  overflow:visible;
+  position:relative;
+  box-shadow:0 2px 5px rgba(0,0,0,.4);
+  background:var(--cream2);
+}
+.umbox.UN,.umbox.KOR{border-color:#1E40AF}
+.umbox.NK{border-color:#8B1A1A}
+.umbox.CN{border-color:#8B3F1F}
+.umflag{
+  width:100% !important; height:100% !important;
+  display:block;
+  background-size:cover !important;
+  background-position:center !important;
+  border:none !important;
+}
+.umflag-no{width:100%;height:100%}
+.umflag-no.UN,.umflag-no.KOR{background:#DBEAFE}
+.umflag-no.NK{background:#FEE2E2}
+.umflag-no.CN{background:#FFEDD5}
+.umech{
+  position:absolute;
+  top:-7px; right:-3px;
+  font-size:9px; font-weight:700;
+  background:#FAF7EE; color:#1F1A0F;
+  padding:0 3px; border-radius:1px;
+  border:1px solid #5A4D2F; line-height:1.2;
+  font-family:'JetBrains Mono', monospace;
+  z-index:2;
+}
+.umtype{
+  position:absolute;
+  bottom:-7px; right:-3px;
+  width:16px; height:16px;
+  background:#FAF7EE;
+  border:1.5px solid;
+  border-radius:50%;
+  font-size:10px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  line-height:1;
+  z-index:2;
+}
+.umtype.UN,.umtype.KOR{color:#1E40AF;border-color:#1E40AF}
+.umtype.NK{color:#8B1A1A;border-color:#8B1A1A}
+.umtype.CN{color:#8B3F1F;border-color:#8B3F1F}
+.umlbl{
+  font-size:10px;
+  background:rgba(28,26,22,.85);
+  color:#F5EFDC;
+  white-space:nowrap;
+  padding:2px 6px;
+  border-radius:2px;
+  max-width:100px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:5px;
+  text-align:center;
+  font-family:'JetBrains Mono', monospace;
+  font-weight:600;
+  letter-spacing:0.3px;
+}
+
+/* Territory polygons */
+.terr-un, .terr-nk {
+  transition: fill-opacity 1.2s ease, opacity 1.2s ease;
+  animation: terrshimmer 4s ease-in-out infinite;
+}
+@keyframes terrshimmer {
+  0%,100% { fill-opacity: 0.30; }
+  50% { fill-opacity: 0.40; }
+}
+
+/* Big counters HUD */
+#counters {
+  position: absolute; top: 14px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  display: flex; flex-direction: column; gap: 6px;
+  pointer-events: none;
+}
+.ctr-row {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(28, 26, 22, 0.85);
+  padding: 6px 14px; border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1.5px solid; backdrop-filter: blur(4px);
+}
+.ctr-row.ctr-nk { border-color: #8B1A1A; color: #FCA5A5; }
+.ctr-row.ctr-un { border-color: #1E40AF; color: #93C5FD; }
+.ctr-flag { display: flex; gap: 3px; }
+.ctr-flag .fi { width: 22px; height: 16px; }
+.ctr-num {
+  font-size: 22px; font-weight: 700;
+  letter-spacing: 1px; min-width: 110px; text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ctr-lbl {
+  font-size: 11px; color: rgba(255,255,255,.6);
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+
+#big-date {
+  position: absolute; top: 14px; right: 220px;
+  z-index: 550;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 38px; font-weight: 900;
+  color: rgba(245, 239, 220, 0.85);
+  text-shadow: 2px 2px 0 #1F1A0F, 0 4px 12px rgba(0,0,0,.7);
+  letter-spacing: 2px;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.um.ss-assault .umbox{animation:an1 1.2s infinite}
+.um.ss-battle  .umbox{animation:an2 1s infinite}
+.um.ss-crisis  .umbox{animation:an3 .6s infinite}
+.um.ss-encircled .umbox{animation:an4 1.5s infinite}
+.um.ss-retreating{opacity:.5}
+.um.ss-destroyed{opacity:.2;filter:grayscale(1)}
+@keyframes an1{0%,100%{box-shadow:0 0 0 0 rgba(30,64,175,.65)}50%{box-shadow:0 0 0 9px rgba(30,64,175,0)}}
+@keyframes an2{0%,100%{box-shadow:0 0 0 0 rgba(139,63,31,.65)}50%{box-shadow:0 0 0 9px rgba(139,63,31,0)}}
+@keyframes an3{0%,100%{box-shadow:0 0 0 0 rgba(154,31,31,.95)}50%{box-shadow:0 0 0 11px rgba(154,31,31,0)}}
+@keyframes an4{0%,100%{box-shadow:0 0 0 3px rgba(154,31,31,.7)}50%{box-shadow:0 0 0 11px rgba(154,31,31,0)}}
+
+/* Animated frontlines */
+.fl-anim{animation:fldash 2.4s linear infinite}
+@keyframes fldash{to{stroke-dashoffset:-22}}
+
+/* Battle blast */
+.blast-ring{animation:blastout 1.6s ease-out forwards}
+@keyframes blastout{
+  0%{stroke-opacity:.95;fill-opacity:.3;stroke-width:3}
+  100%{stroke-opacity:0;fill-opacity:0;stroke-width:1;r:80}
+}
+
+/* Highlight */
+.hlm{display:flex;flex-direction:column;align-items:center;pointer-events:none;filter:drop-shadow(1px 1px 2px rgba(0,0,0,.5))}
+.hlic{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--cream);font-family:var(--mono);font-weight:700;border:2px solid var(--cream);background:var(--ink)}
+.hlic.landing,.hlic.crossing{background:var(--navy);border-color:var(--cream2)}
+.hlic.flag,.hlic.victory{background:#9C6B14;border-color:var(--cream2)}
+.hlic.engineering,.hlic.evacuation{background:#5C3A8A;border-color:var(--cream2)}
+.hllbl{font-family:var(--mono);font-size:10px;background:var(--ink);color:var(--cream);padding:2px 7px;border:1px solid var(--bord);white-space:nowrap;margin-top:3px;letter-spacing:.5px;font-weight:600}
+
+/* Popup */
+.leaflet-popup-content-wrapper{background:var(--surf);border:2px solid var(--bord);color:var(--txt);padding:0;box-shadow:3px 5px 0 var(--bord2),0 6px 18px rgba(0,0,0,.3);border-radius:0!important}
+.leaflet-popup-content{margin:0;min-width:200px;max-width:300px}
+.leaflet-popup-tip{background:var(--surf);border:2px solid var(--bord)}
+.puhd{background:var(--ink);color:var(--cream);padding:8px 12px;border-bottom:1px solid var(--bord);display:flex;align-items:center;gap:8px}
+.puhd .fi{width:18px;height:13px;border:1px solid var(--bord2)}
+.puname{font-family:var(--serif);font-size:14px;font-weight:700;flex:1;line-height:1.2}
+.pubd{padding:10px 12px}
+.puen{font-family:var(--mono);font-size:9.5px;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;border-bottom:1px dashed var(--bord2);padding-bottom:6px}
+.purow{font-size:12px;color:var(--txt);margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.purow strong{color:var(--ink);font-family:var(--mono);font-weight:700;flex-shrink:0;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;width:54px}
+.purow span{flex:1;font-size:12px;line-height:1.45}
+.punote{font-family:var(--serif);font-size:11px;color:var(--txt);margin-top:8px;padding-top:8px;border-top:1px dashed var(--bord2);line-height:1.6;font-style:italic;background:rgba(154,31,31,.05);padding:7px 10px;border-left:2px solid var(--stamp);border-top:none}
+
+/* Spinner */
+#spin{position:fixed;inset:0;background:rgba(232,224,204,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9000}
+.spico{width:42px;height:42px;border:3px solid var(--bord2);border-top-color:var(--stamp);border-radius:50%;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#spinmsg{font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:2px;text-transform:uppercase}
+
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:rgba(90,77,47,.05)}::-webkit-scrollbar-thumb{background:var(--bord2)}::-webkit-scrollbar-thumb:hover{background:var(--bord)}
+.leaflet-control-attribution{font-family:var(--mono)!important;font-size:9px!important;opacity:.55!important;background:rgba(44,42,36,.7)!important;color:var(--cream)!important}
+.leaflet-control-attribution a{color:#c7bd92!important}
+
+/* Mobile */
+@media (max-width:768px){
+  #evcard{width:calc(100% - 24px);right:12px;left:12px;top:auto;bottom:130px;margin-top:0;max-height:40vh}
+  #udrawer{width:85%;max-width:300px}
+  #sel-hd .ko{font-size:30px}
+  #sel-hd{padding:36px 20px 18px}
+  .grid{padding:0 16px 48px;gap:16px}
+  #big-date{font-size:24px;right:12px;top:auto;bottom:140px}
+  #counters{top:8px;gap:4px}
+  .ctr-row{padding:4px 10px;gap:7px}
+  .ctr-num{font-size:16px;min-width:78px}
+  .ctr-lbl{font-size:9px;letter-spacing:1px}
+  .ctr-flag .fi{width:18px;height:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- Spinner -->
+<div id="spin"><div class="spico"></div><p id="spinmsg">Loading...</p></div>
+
+<!-- ══════════════════ SELECT ══════════════════ -->
+<div id="sel">
+  <div class="sel-bar">
+    <span class="dot"></span>
+    <span>FIELD HEADQUARTERS — KOREAN OPERATIONS</span>
+    <span class="sp"></span>
+    <span class="ts">CLASSIFIED // FOR OFFICIAL USE</span>
+  </div>
+  <div id="sel-hd">
+    <div class="serial">SHEET 001-A · 1950–1953 · VOL.I</div>
+    <div class="stamp">DECLASSIFIED<small>OPERATIONAL ATLAS</small></div>
+    <div class="ko">한국전쟁 작전 브리핑</div>
+    <div class="en">KOREAN WAR · OPERATIONS BRIEFING</div>
+    <div class="rule"></div>
+    <div class="meta">
+      <span>VOL <b>I / VI</b></span>
+      <span>BATTLES <b>06</b></span>
+      <span>PERIOD <b>1950.06 — 1953.07</b></span>
+      <span>COMPILED <b>G-2 SECTION</b></span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- ══════════════════ SIM ══════════════════ -->
+<div id="sim">
+  <div id="hd">
+    <button id="btn-back">◀ FILES</button>
+    <div id="stitle"><span id="sname"></span><span id="speriod"></span></div>
+    <div id="hd-stamp">OPERATIONAL<small>DECLASSIFIED</small></div>
+    <button class="hbtn" id="btn-units">UNITS</button>
+    <button class="hbtn" id="btn-ev">REPORT</button>
+  </div>
+  <div id="maparea">
+    <div id="map"></div>
+    <div id="sheetno">SHEET 1-A / 1950 · CHROMITE</div>
+    <div id="mc">
+      <button class="mcbtn" id="mzi">+</button>
+      <button class="mcbtn" id="mzo">−</button>
+      <button class="mcbtn" id="mfit">⊡</button>
+    </div>
+    <div id="tile-switcher">
+      <button class="tbtn" data-t="위성">SAT</button>
+      <button class="tbtn" data-t="지형">MAP</button>
+      <button class="tbtn" data-t="어두운">DARK</button>
+      <button class="tbtn" data-t="지형도">TOPO</button>
+    </div>
+
+    <!-- Compass rose -->
+    <svg id="compass" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="44" fill="#2C2A24" stroke="#F5EFDC" stroke-width="2"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#B5A98A" stroke-width="0.6"/>
+      <polygon points="50,8 56,50 50,42 44,50" fill="#9A1F1F" stroke="#F5EFDC" stroke-width="0.5"/>
+      <polygon points="50,92 44,50 50,58 56,50" fill="#F5EFDC" stroke="#B5A98A" stroke-width="0.5"/>
+      <polygon points="8,50 50,44 42,50 50,56" fill="#5A4D2F"/>
+      <polygon points="92,50 50,56 58,50 50,44" fill="#5A4D2F"/>
+      <text x="50" y="20" text-anchor="middle" fill="#F5EFDC" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">N</text>
+      <text x="50" y="86" text-anchor="middle" fill="#B5A98A" font-family="JetBrains Mono,monospace" font-size="7">S</text>
+      <text x="14" y="53" text-anchor="middle" fill="#B5A98A" font-family="JetBrains Mono,monospace" font-size="7">W</text>
+      <text x="86" y="53" text-anchor="middle" fill="#B5A98A" font-family="JetBrains Mono,monospace" font-size="7">E</text>
+      <circle cx="50" cy="50" r="3" fill="#9A1F1F"/>
+    </svg>
+
+    <div id="udrawer">
+      <div class="dhead"><div class="lbl">참전 부대 ROSTER</div><span class="dclose" id="btn-cu">✕</span></div>
+      <div id="ulist"></div>
+    </div>
+    <div id="evcard">
+      <div id="evphase"></div>
+      <div id="evhead">
+        <div class="ehleft">
+          <div class="filelbl">SITUATION REPORT — SITREP</div>
+          <div class="doctitle" id="evlbl">전황</div>
+        </div>
+        <span id="evtype"></span>
+        <span id="evarr">▴</span>
+      </div>
+      <div id="evbody"></div>
+    </div>
+    <div id="resbanner"></div>
+
+    <!-- Big casualty counters HUD -->
+    <div id="counters">
+      <div class="ctr-row ctr-nk">
+        <span class="ctr-flag"><span class="fi fi-kp"></span><span class="fi fi-cn"></span></span>
+        <span class="ctr-num" id="ctr-nk">0</span>
+        <span class="ctr-lbl">사상자</span>
+      </div>
+      <div class="ctr-row ctr-un">
+        <span class="ctr-flag"><span class="fi fi-us"></span><span class="fi fi-kr"></span></span>
+        <span class="ctr-num" id="ctr-un">0</span>
+        <span class="ctr-lbl">사상자</span>
+      </div>
+    </div>
+    <div id="big-date">1950.09.15</div>
+
+    <div id="legend">
+      <div class="lt">LEGEND · 범례</div>
+      <div class="lr"><div class="ld" style="background:#D8E1F3;border-color:#1E40AF"></div>UN · ROK</div>
+      <div class="lr"><div class="ld" style="background:#E8C8C8;border-color:#8B1A1A"></div>NK 북한군</div>
+      <div class="lr"><div class="ld" style="background:#E8D0BD;border-color:#8B3F1F"></div>CN 중공군</div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--bord2)">
+        <div class="lr"><div style="width:24px;height:3px;background:#1E3A5F"></div>FRONTLINE 전선</div>
+      </div>
+    </div>
+  </div>
+  <div id="tl">
+    <div id="tlrow">
+      <div id="tldt">-</div>
+      <div id="tllbl">-</div>
+      <div class="tlnav">
+        <button class="tlbtn" id="bprev">◀</button>
+        <button class="tlbtn" id="bpp">▶</button>
+        <button class="tlbtn" id="bnext">▶|</button>
+        <select id="spd">
+          <option value="6500">×0.5 SLOW</option>
+          <option value="4000" selected>×1 NORMAL</option>
+          <option value="2000">×2 FAST</option>
+          <option value="900">×5 RAPID</option>
+        </select>
+      </div>
+    </div>
+    <input type="range" id="tlslider" min="0" max="0" value="0">
+    <div id="tlticks"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ── 전투 목록 ── */
+const BATTLES=[
+  {id:'incheon_landing',  name:'인천상륙작전',    en:'Operation Chromite',   period:'1950.09.15 — 09.28', file:'KW-001', tag:'UN 역전',      result:'결정적 승리',     rc:'win',  flags:['us','kr'], desc:'맥아더 지휘 하 미 해병 1사단이 인천에 기습 상륙, 서울을 탈환하며 전세를 역전시킨 20세기 최대 상륙작전.'},
+  {id:'dabudong',         name:'다부동전투',       en:'Battle of Tabu-dong',  period:'1950.08.03 — 09.15', file:'KW-002', tag:'낙동강 사수',  result:'방어 성공',       rc:'win',  flags:['kr','us'], desc:'백선엽 장군의 국군 1사단이 낙동강 방어선 최북단에서 북한군 3개 사단의 파상공세를 43일간 저지한 결정적 방어전.'},
+  {id:'jangjiho',         name:'장진호전투',       en:'Battle of Chosin',     period:'1950.11.27 — 12.13', file:'KW-003', tag:'영웅적 후퇴',  result:'전술적 철수',     rc:'draw', flags:['us','cn'], desc:'영하 40도 혹한 속 미 해병 1사단 1만5천 명이 중공군 12만에 포위당한 채 17일간 전투하며 흥남으로 철수.'},
+  {id:'jipyeongni',       name:'지평리전투',       en:'Battle of Chipyong-ni',period:'1951.02.13 — 02.15', file:'KW-004', tag:'신화 붕괴',    result:'결정적 승리',     rc:'win',  flags:['us','fr','cn'], desc:'미 23연대와 프랑스 대대 5천 명이 중공군 5개 사단 4만 명의 포위를 54시간 격퇴, 중공군 불패신화를 깨뜨린 전환점.'},
+  {id:'paro_lake',        name:'파로호전투',       en:'Battle of Hwacheon',   period:'1951.05.20 — 05.27', file:'KW-005', tag:'포위섬멸',     result:'국군 대승',       rc:'win',  flags:['kr','cn'], desc:'국군 6사단이 파로호 일대에서 중공군 63군 5만여 명을 포위 섬멸. 이승만 대통령이 파로호(破虜湖)로 명명.'},
+  {id:'anju_pakchon',     name:'운산·안주·박천전투',en:'Battle of Unsan',     period:'1950.10.25 — 11.05', file:'KW-006', tag:'중공군 개입',  result:'중공군 승리',     rc:'lose', flags:['us','cn','kp'], desc:'한국전쟁 중공군 최초 대규모 개입. 운산에서 미 8기병연대가 포위 궤멸되며 전쟁의 판도가 완전히 바뀐 전투.'},
+];
+
+/* ── 상수 ── */
+const TL={infantry:'보',marine:'해',armor:'기',artillery:'포',hq:'HQ',cavalry:'기'};
+const EL={군단:'ⅢⅢ',군:'ⅢⅢ',사단:'××',연대:'×',대대:'ⅠⅠ',중대:'Ⅰ',혼성:'~'};
+const SC={UN:'#1E40AF',KOR:'#1E40AF',NK:'#8B1A1A',CN:'#8B3F1F'};
+const EVC={assault:'#9A1F1F',battle:'#8B3F1F',retreat:'#5A4F38',capture:'#5C5D38',victory:'#9C6B14',crisis:'#9A1F1F',encirclement:'#5C3A8A',stalemate:'#5A4F38',first_contact:'#1E3A5F',counterattack:'#1E3A5F',breakthrough:'#5C5D38',relief:'#5C5D38',defeat:'#9A1F1F',advance:'#1E3A5F',evacuation:'#5C3A8A'};
+const EVK={assault:'ASSAULT',battle:'BATTLE',retreat:'RETREAT',capture:'CAPTURE',victory:'VICTORY',crisis:'CRISIS',encirclement:'ENCIRCLE',stalemate:'STALEMATE',first_contact:'CONTACT',counterattack:'COUNTER',breakthrough:'BREAKTHRU',relief:'RELIEF',defeat:'DEFEAT',advance:'ADVANCE',evacuation:'EVAC'};
+const STK={assault:'공격',battle:'교전',retreat:'후퇴',capture:'점령',victory:'승리',crisis:'위기',defending:'방어',advancing:'진격',securing:'확보',standby:'대기',retreating:'후퇴',normal:'정상'};
+const SIDELBL={UN:'UN · 미군',KOR:'국군 · ROK',NK:'북한군 · NK',CN:'중공군 · CN'};
+const SIDEFL={UN:'us',KOR:'kr',NK:'kp',CN:'cn'};
+
+/* ── 국가 매핑 ── */
+function getCountry(name){
+  if(!name)return null;
+  const n=name;
+  if(n.startsWith('미 ')||n.startsWith('미국'))return 'us';
+  if(n.startsWith('국군')||n.startsWith('한국'))return 'kr';
+  if(n.startsWith('북한'))return 'kp';
+  if(n.startsWith('중공군')||n.startsWith('중국'))return 'cn';
+  if(n.startsWith('프랑스'))return 'fr';
+  if(n.startsWith('영국'))return 'gb';
+  return null;
+}
+
+/* ── 상태 ── */
+const S={d:null,um:{},kf:0,playing:false,timer:null,map:null,markers:{},lines:[],hls:[],blasts:[],territory:[],evOpen:true};
+const ORIG_POS={}; // unit_id -> [lat,lng] original true position
+const ECHELON_LABELS={군단:'ⅢⅢ',군:'ⅢⅢ',사단:'××',연대:'×',대대:'ⅠⅠ',중대:'Ⅰ',혼성:'~'};
+
+/* ── 카운터 애니메이션 ── */
+function animateCount(el, from, to, duration = 1500) {
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(from + (to - from) * eased).toLocaleString();
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ── 타일 정의 ── */
+const TILE_DEFS={
+  '위성':{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',opts:{attribution:'Esri World Imagery',maxZoom:18}},
+  '지형':{url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',opts:{attribution:'© OpenStreetMap',maxZoom:19,subdomains:'abc'}},
+  '어두운':{url:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',opts:{attribution:'© CartoDB',subdomains:'abcd',maxZoom:19}},
+  '지형도':{url:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',opts:{attribution:'© OpenTopoMap',maxZoom:17,subdomains:'abc'}}
+};
+let S_tile=null;
+let S_labels=null;
+
+function switchTile(name){
+  if(S_tile){S.map.removeLayer(S_tile);S_tile=null;}
+  if(S_labels){S.map.removeLayer(S_labels);S_labels=null;}
+  const def=TILE_DEFS[name];
+  S_tile=L.tileLayer(def.url,def.opts).addTo(S.map);
+  S_tile.bringToBack();
+  if(name==='위성'){
+    S_labels=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,pane:'overlayPane'}).addTo(S.map);
+  }
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('ton',b.dataset.t===name));
+}
+
+/* ── 유틸 ── */
+const $=id=>document.getElementById(id);
+function fmt(s){const d=new Date(s),p=n=>String(n).padStart(2,'0');const b=`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())}`;return(d.getHours()||d.getMinutes())?`${b} ${p(d.getHours())}:${p(d.getMinutes())}`:b;}
+function fmtTime(s){const d=new Date(s),p=n=>String(n).padStart(2,'0');return `${p(d.getHours())}:${p(d.getMinutes())}H`;}
+function fmtDate(s){const d=new Date(s),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())}`;}
+function sn(n){return n.replace(/^(미|국군|중공군|영국|한국) /,'').replace(/보병(연대|사단|대대)/g,'$1');}
+function spin(m){$('spin').style.display='flex';$('spinmsg').textContent=m||'LOADING...';}
+function nospin(){$('spin').style.display='none';}
+function flagEl(c,extra=''){return c?`<span class="fi fi-${c} ${extra}"></span>`:`<span class="fi-empty ${extra}"></span>`;}
+
+/* ── 선택 화면 ── */
+(function buildSelect(){
+  const g=$('grid');
+  BATTLES.forEach(b=>{
+    const c=document.createElement('div');
+    c.className='card';
+    const stampCls=b.rc==='win'?'win':b.rc==='lose'?'':'draw';
+    const flagsHtml=b.flags.map(f=>`<span class="fi fi-${f}"></span>`).join('');
+    c.innerHTML=`
+      <div class="cstamp ${stampCls}">${b.result}</div>
+      <div class="chead">
+        <div class="ko">${b.name}</div>
+        <div class="en">${b.en}</div>
+      </div>
+      <div class="cbody">
+        <div class="cmeta">
+          <b>FILE</b><span>${b.file}</span>
+          <b>PERIOD</b><span>${b.period}</span>
+          <b>TAG</b><span>${b.tag}</span>
+        </div>
+        <div class="cdesc">${b.desc}</div>
+        <div class="cflags">${flagsHtml}<span style="margin-left:auto">▸ OPEN BRIEFING</span></div>
+      </div>`;
+    c.onclick=()=>enterBattle(b.id);
+    g.appendChild(c);
+  });
+})();
+
+/* ── 전투 진입 ── */
+async function enterBattle(id){
+  spin('LOADING DOSSIER...');
+  try{
+    const r=await fetch(`data/${id}.json?t=${Date.now()}`);
+    if(!r.ok)throw new Error('fetch failed: '+id);
+    const data=await r.json();
+    S.d=data; S.kf=0; S.um={};
+    data.units.forEach(u=>S.um[u.id]=u);
+    $('sname').textContent=data.name_ko + ' · ' + (data.name_en||'');
+    $('speriod').textContent=`${fmt(data.period.start)} — ${fmt(data.period.end)}`;
+    $('sel').style.display='none';
+    $('sim').style.display='flex';
+    $('sheetno').textContent=`SHEET ${BATTLES.find(b=>b.id===id)?.file||'?'} / 1950 · ${(data.name_en||'').toUpperCase()}`;
+    initMap(data);
+    buildUnits(data);
+    buildTL(data);
+    /* Reset counters before first KF render */
+    $('ctr-un').textContent='0';
+    $('ctr-nk').textContent='0';
+    renderKF(0);
+  }catch(e){
+    alert('Load failed: '+e.message+'\n\nHTTP server check:\npy -m http.server 8080');
+  }
+  nospin();
+}
+
+/* ── 지도 초기화 ── */
+function initMap(data){
+  if(S.map){S.map.remove();S.map=null;S.markers={};S.lines=[];S.hls=[];S.blasts=[];S.territory=[];S_tile=null;S_labels=null;}
+  const z=window.innerWidth<=768?data.map.zoom.mobile:data.map.zoom.desktop;
+  S.map=L.map('map',{center:data.map.center,zoom:z,zoomControl:false});
+
+  document.querySelectorAll('.tbtn').forEach(b=>{
+    b.onclick=()=>switchTile(b.dataset.t);
+  });
+  switchTile('위성');
+
+  if(data.map.bounds) S.map.fitBounds(data.map.bounds);
+  $('mzi').onclick=()=>S.map.zoomIn();
+  $('mzo').onclick=()=>S.map.zoomOut();
+  $('mfit').onclick=()=>data.map.bounds?S.map.fitBounds(data.map.bounds):S.map.setView(data.map.center,z);
+  S.map.on('click',()=>$('udrawer').classList.remove('open'));
+  S.map.on('zoomend moveend',()=>setTimeout(applySpread,80));
+
+  const ids=new Set();
+  data.keyframes.forEach(kf=>(kf.units_on_map||[]).forEach(u=>ids.add(u.unit_id)));
+  ids.forEach(uid=>{
+    const def=S.um[uid]; if(!def)return;
+    const m=mkMarker(def,[0,0]);
+    m.addTo(S.map);
+    S.markers[uid]=m;
+    setTimeout(()=>{const el=m.getElement();if(el){el.style.opacity='0';el.style.pointerEvents='none';}},0);
+  });
+}
+
+/* ── 마커 생성 (FLAG DOMINANT) ── */
+function mkMarker(def,pos){
+  const s=def.side, tl=TL[def.type]||'?', el=ECHELON_LABELS[def.echelon]||'';
+  const sz=({
+    군단: {w:44, h:32}, 군: {w:42, h:30},
+    사단: {w:40, h:28}, 연대: {w:36, h:26},
+    대대: {w:32, h:24}, 중대: {w:28, h:22},
+    혼성: {w:34, h:24}
+  }[def.echelon])||{w:34,h:24};
+  const ctry=getCountry(def.name);
+  const flagHTML = ctry
+    ? `<span class="fi fi-${ctry} umflag"></span>`
+    : `<div class="umflag-no ${s}"></div>`;
+  const html=`<div class="um"><div class="umbox ${s}" style="width:${sz.w}px;height:${sz.h}px">${flagHTML}<span class="umech">${el}</span><span class="umtype ${s}">${tl}</span></div><div class="umlbl">${sn(def.name)}</div></div>`;
+  const icon=L.divIcon({html,className:'',iconAnchor:[sz.w/2,sz.h+16],iconSize:[sz.w,sz.h+18],popupAnchor:[0,-(sz.h+18)]});
+  const zo=({군단:1000,군:900,사단:800,연대:700,대대:600,중대:500}[def.echelon])||500;
+  const m=L.marker(pos,{icon,zIndexOffset:zo});
+  m.on('click',()=>{
+    const ku=S.d?.keyframes[S.kf]?.units_on_map?.find(u=>u.unit_id===def.id);
+    const ctry2=getCountry(def.name);
+    m.bindPopup(L.popup({maxWidth:320,closeButton:true}).setContent(
+      `<div class="puhd">${ctry2?`<span class="fi fi-${ctry2}"></span>`:''}<div class="puname">${def.name}</div></div>`+
+      `<div class="pubd">`+
+      (def.name_en?`<div class="puen">${def.name_en}</div>`:'')+
+      `<div class="purow"><strong>지휘관</strong><span>${def.commander||'미상'}</span></div>`+
+      `<div class="purow"><strong>병력</strong><span>${def.strength?.toLocaleString()||'?'}명</span></div>`+
+      `<div class="purow"><strong>편제</strong><span>${def.echelon||'?'} · ${({infantry:'보병',marine:'해병',armor:'기갑',artillery:'포병',hq:'사령부',cavalry:'기병'}[def.type]||def.type)}</span></div>`+
+      (def.equipment?`<div class="purow"><strong>장비</strong><span>${def.equipment.join(', ')}</span></div>`:'')+
+      (ku?.status?`<div class="purow"><strong>상태</strong><span>${STK[ku.status]||ku.status}</span></div>`:'')+
+      (ku?.note?`<div class="punote">${ku.note}</div>`:'')+
+      `</div>`
+    )).openPopup();
+  });
+  return m;
+}
+
+/* ── 폭발 효과 ── */
+function addBlast(center,color){
+  const c=L.circle(center,{radius:1000,color:color||'#9A1F1F',fillColor:color||'#9A1F1F',fillOpacity:.25,opacity:.85,weight:3,className:'blast-ring'}).addTo(S.map);
+  S.blasts.push(c);
+  setTimeout(()=>{try{S.map.removeLayer(c);}catch(e){}},1700);
+}
+
+/* ── 마커 겹침 분산 (Anti-overlap Spider Spread) ── */
+function applySpread(){
+  if(!S.map)return;
+
+  /* Step 1: reset all visible markers to ORIG_POS */
+  Object.entries(S.markers).forEach(([uid,m])=>{
+    const el=m.getElement();
+    if(!el||el.style.opacity==='0')return;
+    const orig=ORIG_POS[uid];
+    if(orig)m.setLatLng(orig);
+  });
+
+  /* Step 2: collect screen positions for visible markers */
+  const visible=[];
+  Object.entries(S.markers).forEach(([uid,m])=>{
+    const el=m.getElement();
+    if(!el||el.style.opacity==='0')return;
+    const pt=S.map.latLngToContainerPoint(m.getLatLng());
+    visible.push({uid,m,pt});
+  });
+
+  /* Step 3: cluster by proximity and spread */
+  const RADIUS=36;
+  const used=new Set();
+  visible.forEach((v,i)=>{
+    if(used.has(i))return;
+    const cluster=[v];
+    used.add(i);
+    let added=true;
+    while(added){
+      added=false;
+      visible.forEach((other,j)=>{
+        if(used.has(j))return;
+        const close=cluster.some(c=>
+          Math.hypot(c.pt.x-other.pt.x,c.pt.y-other.pt.y)<RADIUS
+        );
+        if(close){cluster.push(other);used.add(j);added=true;}
+      });
+    }
+    if(cluster.length>1){
+      const cx=cluster.reduce((s,x)=>s+x.pt.x,0)/cluster.length;
+      const cy=cluster.reduce((s,x)=>s+x.pt.y,0)/cluster.length;
+      const N=cluster.length;
+      const SPREAD=N<=3?28:N<=6?36:46;
+      cluster.forEach((c,k)=>{
+        const angle=(2*Math.PI*k)/N-Math.PI/2;
+        const newLL=S.map.containerPointToLatLng(
+          L.point(cx+Math.cos(angle)*SPREAD,cy+Math.sin(angle)*SPREAD)
+        );
+        c.m.setLatLng(newLL);
+      });
+    }
+  });
+}
+
+/* ── keyframe 렌더링 ── */
+function renderKF(idx){
+  S.kf=idx;
+  const kf=S.d.keyframes[idx]; if(!kf)return;
+
+  const activeMap=new Map();
+  (kf.units_on_map||[]).forEach(u=>{
+    activeMap.set(u.unit_id,u);
+    ORIG_POS[u.unit_id]=u.pos;
+  });
+
+  Object.entries(S.markers).forEach(([uid,m])=>{
+    const el=m.getElement(); if(!el)return;
+    const u=activeMap.get(uid);
+    if(u){
+      m.setLatLng(u.pos);
+      el.style.opacity='1';
+      el.style.pointerEvents='';
+      const inner=el.querySelector('.um');
+      if(inner)inner.className='um ss-'+(u.status||'normal');
+    }else{
+      el.style.opacity='0';
+      el.style.pointerEvents='none';
+    }
+  });
+
+  /* 영토 폴리곤 — clear + redraw */
+  S.territory.forEach(p=>p.remove());
+  S.territory=[];
+  if(kf.territory){
+    (kf.territory.NK||[]).forEach(poly=>{
+      const p=L.polygon(poly,{
+        color:'#8B1A1A',weight:2.5,
+        fillColor:'#DC2626',fillOpacity:0.32,
+        dashArray:'4 4',interactive:false,
+        className:'terr-nk'
+      }).addTo(S.map);
+      p.bringToBack();
+      S.territory.push(p);
+    });
+    (kf.territory.UN||[]).forEach(poly=>{
+      const p=L.polygon(poly,{
+        color:'#1E40AF',weight:2.5,
+        fillColor:'#3B82F6',fillOpacity:0.32,
+        dashArray:'4 4',interactive:false,
+        className:'terr-un'
+      }).addTo(S.map);
+      S.territory.push(p);
+    });
+  }
+
+  /* 큰 카운터 + 날짜 업데이트 */
+  const cas=kf.casualties_to_date||{};
+  const prevUN=parseInt(($('ctr-un').textContent||'0').replace(/,/g,''))||0;
+  const prevNK=parseInt(($('ctr-nk').textContent||'0').replace(/,/g,''))||0;
+  animateCount($('ctr-un'),prevUN,cas.UN||0);
+  animateCount($('ctr-nk'),prevNK,cas.NK||0);
+  const bd=new Date(kf.datetime);
+  $('big-date').textContent=`${bd.getFullYear()}.${String(bd.getMonth()+1).padStart(2,'0')}.${String(bd.getDate()).padStart(2,'0')}`;
+
+  /* 마커 겹침 분산 (스파이더 스프레드) */
+  setTimeout(applySpread,100);
+
+  /* 전선 */
+  S.lines.forEach(l=>l.remove()); S.lines=[];
+  if(kf.frontline?.length>1){
+    const flBg=L.polyline(kf.frontline,{color:'#F5EFDC',weight:6,opacity:.45}).addTo(S.map);
+    const fl=L.polyline(kf.frontline,{
+      color:'#1E3A5F',weight:3,opacity:.95,
+      dashArray:'14 8',className:'fl-anim'
+    }).addTo(S.map);
+    S.lines.push(flBg,fl);
+  }
+
+  /* 하이라이트 */
+  S.hls.forEach(m=>m.remove()); S.hls=[];
+  (kf.highlight_positions||[]).forEach(hp=>{
+    const ch={landing:'⚓',crossing:'≈',flag:'⚑',victory:'★',engineering:'⚒',evacuation:'⇲'}[hp.icon]||'★';
+    const icon=L.divIcon({html:`<div class="hlm"><div class="hlic ${hp.icon}">${ch}</div><div class="hllbl">${hp.label}</div></div>`,className:'',iconAnchor:[13,13],iconSize:[26,42]});
+    S.hls.push(L.marker(hp.pos,{icon,interactive:false}).addTo(S.map));
+  });
+
+  /* 폭발 */
+  if(kf.event_type==='assault'||kf.event_type==='crisis'||kf.event_type==='battle'){
+    const assaultUnits=(kf.units_on_map||[]).filter(u=>u.status==='assault'||u.status==='crisis'||u.status==='battle');
+    if(assaultUnits.length>0){
+      const lat=assaultUnits.reduce((a,u)=>a+u.pos[0],0)/assaultUnits.length;
+      const lng=assaultUnits.reduce((a,u)=>a+u.pos[1],0)/assaultUnits.length;
+      const col=kf.event_type==='crisis'?'#9A1F1F':kf.event_type==='assault'?'#9A1F1F':'#8B3F1F';
+      setTimeout(()=>addBlast([lat,lng],col),250);
+    }
+  }
+
+  /* 타임라인 */
+  $('tlslider').value=idx;
+  $('tldt').textContent=fmt(kf.datetime);
+  $('tllbl').textContent=kf.label||'';
+  document.querySelectorAll('.tick').forEach(t=>t.classList.toggle('on',+t.dataset.i===idx));
+
+  /* 이벤트 카드 — fade & rebuild */
+  const evbody=$('evbody');
+  const evcard=$('evcard');
+  evbody.classList.add('fading');
+
+  /* urgent border */
+  if(kf.event_type==='crisis'||kf.event_type==='assault'||kf.event_type==='battle'){
+    evcard.classList.add('urgent');
+  }else{
+    evcard.classList.remove('urgent');
+  }
+
+  setTimeout(()=>{
+    const col=EVC[kf.event_type]||'#5A4F38';
+    $('evphase').style.background=col;
+    const et=$('evtype');
+    et.textContent=EVK[kf.event_type]||'';
+    et.style.color=col;
+    et.style.borderColor=col;
+    et.style.background=col+'15';
+
+    $('evlbl').textContent=`[${idx+1}/${S.d.keyframes.length}] ${kf.label||''}`;
+
+    /* Build full body */
+    let html='';
+
+    /* DATE/TIME section */
+    html+=`<div class="esec">
+      <div class="esec-hd">DATE-TIME GROUP</div>
+      <div class="edt">${fmtDate(kf.datetime)} · ${fmtTime(kf.datetime)}</div>
+      <div class="edtsub">${kf.phase?'PHASE — '+kf.phase:''}</div>
+      <div class="etitle">${kf.label||''}</div>
+    </div>`;
+
+    /* WEATHER */
+    if(kf.weather){
+      html+=`<div class="esec">
+        <div class="esec-hd">WEATHER · 기상</div>
+        <div class="ewx">${kf.weather}</div>
+      </div>`;
+    }
+
+    /* DESCRIPTION */
+    if(kf.description){
+      html+=`<div class="esec">
+        <div class="esec-hd">SITUATION · 상황</div>
+        <div class="edesc">${kf.description}</div>
+      </div>`;
+    }
+
+    /* KEY EVENTS timeline */
+    if(kf.key_events && kf.key_events.length){
+      html+=`<div class="esec">
+        <div class="esec-hd">CHRONOLOGY · 주요 사건</div>
+        <ul class="etl">${kf.key_events.map(e=>`<li>${e}</li>`).join('')}</ul>
+      </div>`;
+    }
+
+    /* UNITS with flags */
+    const units=(kf.units_on_map||[]);
+    if(units.length){
+      html+=`<div class="esec">
+        <div class="esec-hd">UNITS ENGAGED · 참전 부대 (${units.length})</div>
+        <div class="eunits">`;
+      units.forEach(u=>{
+        const def=S.um[u.unit_id]; if(!def)return;
+        const ctry=getCountry(def.name);
+        const stCol=def.side==='UN'||def.side==='KOR'?'var(--un)':def.side==='NK'?'var(--nk)':'var(--cn)';
+        html+=`<div class="eurow ${def.side}">
+          ${ctry?`<span class="fi fi-${ctry}"></span>`:`<span class="fi-empty"></span>`}
+          <span class="un-name">${def.name}</span>
+          <span class="un-st" style="color:${stCol}">${STK[u.status]||u.status||''}</span>
+        </div>`;
+      });
+      html+=`</div></div>`;
+    }
+
+    /* CASUALTIES */
+    if(kf.casualties_to_date){
+      const c=kf.casualties_to_date;
+      html+=`<div class="esec">
+        <div class="esec-hd">누적 손실 · CASUALTIES TO DATE</div>
+        <div class="ecas">
+          ${Object.entries(c).map(([k,v])=>`<div><div class="lbl">${k==='UN'?'UN/ROK':k==='NK'?'NK 북한':k==='CN'?'CN 중공':k}</div><div class="v">${v.toLocaleString()}</div></div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    /* COMMANDERS */
+    if(kf.commanders_active && kf.commanders_active.length){
+      html+=`<div class="esec">
+        <div class="esec-hd">지휘관 · COMMANDING OFFICERS</div>
+        <div class="ecmd">${kf.commanders_active.map(c=>`<div class="one">▸ ${c}</div>`).join('')}</div>
+      </div>`;
+    }
+
+    /* TACTICAL NOTE */
+    if(kf.tactical_note){
+      html+=`<div class="esec">
+        <div class="esec-hd">전술 평가 · G-2 ASSESSMENT</div>
+        <div class="enote">${kf.tactical_note}</div>
+      </div>`;
+    }
+
+    evbody.innerHTML=html;
+    evbody.classList.remove('fading');
+  },180);
+
+  /* 부대 목록 하이라이트 */
+  const active=new Set((kf.units_on_map||[]).map(u=>u.unit_id));
+  document.querySelectorAll('.uitem').forEach(el=>el.classList.toggle('on',active.has(el.dataset.uid)));
+
+  /* 결과 배너 */
+  const rb=$('resbanner');
+  if(idx===S.d.keyframes.length-1&&S.d.result){
+    rb.style.display='block';
+    rb.innerHTML=`<strong>★ ${S.d.result.outcome} ★</strong> &nbsp;·&nbsp; ${S.d.result.summary||''}`;
+  }else rb.style.display='none';
+}
+
+/* ── 부대 목록 ── */
+function buildUnits(data){
+  const list=$('ulist'); list.innerHTML='';
+  const ord={UN:0,KOR:1,NK:2,CN:3};
+  const sorted=[...data.units].sort((a,b)=>(ord[a.side]??9)-(ord[b.side]??9));
+  let lastS=null;
+  sorted.forEach(u=>{
+    if(u.side!==lastS){
+      const s=document.createElement('div');s.className='ssep';
+      const sf=SIDEFL[u.side];
+      s.innerHTML=`${sf?`<span class="fi fi-${sf}"></span>`:''}${SIDELBL[u.side]||u.side}`;
+      list.appendChild(s);lastS=u.side;
+    }
+    const ctry=getCountry(u.name);
+    const item=document.createElement('div');item.className='uitem';item.dataset.uid=u.id;
+    item.innerHTML=`${ctry?`<span class="ufl fi fi-${ctry}"></span>`:`<span class="ufl empty"></span>`}<div class="ubadge ${u.side}">${TL[u.type]||'?'}</div><div class="uinfo"><div class="uname">${u.name}</div><div class="usub">${u.echelon||''} · ${u.commander||'미상'}</div></div>`;
+    item.onclick=()=>{
+      const m=S.markers[u.id];
+      if(m){S.map.setView(m.getLatLng(),Math.max(S.map.getZoom(),13),{animate:true});m.fire('click');}
+      if(window.innerWidth<=768)$('udrawer').classList.remove('open');
+    };
+    list.appendChild(item);
+  });
+}
+
+/* ── 타임라인 ── */
+function buildTL(data){
+  const sl=$('tlslider');
+  sl.min=0;sl.max=data.keyframes.length-1;sl.value=0;
+  sl.oninput=()=>{stopPlay();renderKF(+sl.value);};
+  const ticks=$('tlticks');ticks.innerHTML='';
+  data.keyframes.forEach((kf,i)=>{
+    const d=new Date(kf.datetime);
+    const t=document.createElement('div');t.className='tick';t.dataset.i=i;
+    t.textContent=`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+    t.onclick=()=>{stopPlay();renderKF(i);};
+    ticks.appendChild(t);
+  });
+}
+
+/* ── 재생 ── */
+function togglePlay(){S.playing?stopPlay():startPlay();}
+function startPlay(){
+  if(S.kf>=S.d.keyframes.length-1)S.kf=0;
+  S.playing=true;$('bpp').textContent='⏸';$('bpp').classList.add('on');
+  S.timer=setInterval(()=>{S.kf<S.d.keyframes.length-1?renderKF(S.kf+1):stopPlay();},$('spd').value|0);
+}
+function stopPlay(){
+  S.playing=false;clearInterval(S.timer);S.timer=null;
+  $('bpp').textContent='▶';$('bpp').classList.remove('on');
+}
+
+/* ── 이벤트 ── */
+$('btn-back').onclick=()=>{stopPlay();$('sim').style.display='none';$('sel').style.display='flex';$('udrawer').classList.remove('open');};
+$('bpp').onclick=togglePlay;
+$('bprev').onclick=()=>{stopPlay();if(S.kf>0)renderKF(S.kf-1);};
+$('bnext').onclick=()=>{stopPlay();if(S.d&&S.kf<S.d.keyframes.length-1)renderKF(S.kf+1);};
+$('spd').onchange=()=>{if(S.playing){stopPlay();startPlay();}};
+$('btn-units').onclick=()=>$('udrawer').classList.toggle('open');
+$('btn-cu').onclick=()=>$('udrawer').classList.remove('open');
+$('btn-ev').onclick=()=>{const c=$('evcard');c.style.display=c.style.display==='none'?'':'none';};
+$('evhead').onclick=()=>{S.evOpen=!S.evOpen;$('evbody').style.display=S.evOpen?'':'none';$('evarr').textContent=S.evOpen?'▴':'▾';};
+
+document.addEventListener('keydown',e=>{
+  if(!S.d)return;
+  if(e.key==='ArrowRight'){e.preventDefault();stopPlay();if(S.kf<S.d.keyframes.length-1)renderKF(S.kf+1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();stopPlay();if(S.kf>0)renderKF(S.kf-1);}
+  if(e.key===' '){e.preventDefault();togglePlay();}
+  if(e.key==='Escape'){stopPlay();$('sim').style.display='none';$('sel').style.display='flex';}
+});
+</script>
+</body>
+</html>
