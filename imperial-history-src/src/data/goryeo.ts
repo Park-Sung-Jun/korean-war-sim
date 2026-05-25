@@ -1,0 +1,41 @@
+import type { Monarch } from './types'
+
+// 고려 왕조 34대 (918-1392). 묘호 기준.
+// parentOrder는 전대 왕과의 직계/방계 부자관계.
+
+export const goryeo: Monarch[] = [
+  { order: 1, name: '태조', hanja: '太祖', altName: '왕건', birth: 877, death: 943, reignStart: 918, reignEnd: 943, notes: '고려 건국(918). 후삼국 통일(936). 훈요십조.' },
+  { order: 2, name: '혜종', hanja: '惠宗', altName: '왕무', birth: 912, death: 945, reignStart: 943, reignEnd: 945, parentOrder: 1, notes: '왕규의 난.' },
+  { order: 3, name: '정종', hanja: '定宗', altName: '왕요', birth: 923, death: 949, reignStart: 945, reignEnd: 949, parentOrder: 1, notes: '서경 천도 추진. 광군 30만 편성.' },
+  { order: 4, name: '광종', hanja: '光宗', altName: '왕소', birth: 925, death: 975, reignStart: 949, reignEnd: 975, parentOrder: 1, notes: '노비안검법(956)·과거제(958) 시행. 호족 숙청.' },
+  { order: 5, name: '경종', hanja: '景宗', altName: '왕주', birth: 955, death: 981, reignStart: 975, reignEnd: 981, parentOrder: 4, notes: '시정전시과 제정.' },
+  { order: 6, name: '성종', hanja: '成宗', altName: '왕치', birth: 961, death: 997, reignStart: 981, reignEnd: 997, parentOrder: 1, notes: '최승로 시무 28조. 12목 설치. 거란 1차 침입·서희 강동 6주.' },
+  { order: 7, name: '목종', hanja: '穆宗', altName: '왕송', birth: 980, death: 1009, reignStart: 997, reignEnd: 1009, parentOrder: 5, notes: '강조의 정변으로 폐위·시해.' },
+  { order: 8, name: '현종', hanja: '顯宗', altName: '왕순', birth: 992, death: 1031, reignStart: 1009, reignEnd: 1031, parentOrder: 1, notes: '거란 2·3차 침입. 강감찬 귀주대첩(1019). 초조대장경.' },
+  { order: 9, name: '덕종', hanja: '德宗', altName: '왕흠', birth: 1016, death: 1034, reignStart: 1031, reignEnd: 1034, parentOrder: 8, notes: '천리장성 축조 시작.' },
+  { order: 10, name: '정종', hanja: '靖宗', altName: '왕형', birth: 1018, death: 1046, reignStart: 1034, reignEnd: 1046, parentOrder: 8, notes: '천리장성 완공(1044).' },
+  { order: 11, name: '문종', hanja: '文宗', altName: '왕휘', birth: 1019, death: 1083, reignStart: 1046, reignEnd: 1083, parentOrder: 8, notes: '문벌귀족 황금기. 경정전시과. 의천의 부.' },
+  { order: 12, name: '순종', hanja: '順宗', altName: '왕훈', birth: 1047, death: 1083, reignStart: 1083, reignEnd: 1083, parentOrder: 11, notes: '재위 3개월.' },
+  { order: 13, name: '선종', hanja: '宣宗', altName: '왕운', birth: 1049, death: 1094, reignStart: 1083, reignEnd: 1094, parentOrder: 11 },
+  { order: 14, name: '헌종', hanja: '獻宗', altName: '왕욱', birth: 1084, death: 1097, reignStart: 1094, reignEnd: 1095, parentOrder: 13, notes: '이자의의 난. 숙부에게 양위.' },
+  { order: 15, name: '숙종', hanja: '肅宗', altName: '왕옹', birth: 1054, death: 1105, reignStart: 1095, reignEnd: 1105, parentOrder: 11, notes: '해동통보 주조. 별무반 설치.' },
+  { order: 16, name: '예종', hanja: '睿宗', altName: '왕우', birth: 1079, death: 1122, reignStart: 1105, reignEnd: 1122, parentOrder: 15, notes: '윤관 여진 정벌·동북9성(1107).' },
+  { order: 17, name: '인종', hanja: '仁宗', altName: '왕해', birth: 1109, death: 1146, reignStart: 1122, reignEnd: 1146, parentOrder: 16, notes: '이자겸의 난(1126). 묘청의 난(1135). 삼국사기 편찬(1145).' },
+  { order: 18, name: '의종', hanja: '毅宗', altName: '왕현', birth: 1127, death: 1173, reignStart: 1146, reignEnd: 1170, parentOrder: 17, notes: '무신정변(1170) 정중부 등에 의해 폐위. 경대승 살해.' },
+  { order: 19, name: '명종', hanja: '明宗', altName: '왕호', birth: 1131, death: 1202, reignStart: 1170, reignEnd: 1197, parentOrder: 17, notes: '무신정권기. 망이·망소이의 난(1176). 최충헌 정변으로 폐위.' },
+  { order: 20, name: '신종', hanja: '神宗', altName: '왕탁', birth: 1144, death: 1204, reignStart: 1197, reignEnd: 1204, parentOrder: 17, notes: '최충헌의 옹립. 만적의 난(1198).' },
+  { order: 21, name: '희종', hanja: '熙宗', altName: '왕영', birth: 1181, death: 1237, reignStart: 1204, reignEnd: 1211, parentOrder: 20, notes: '최충헌 제거 시도 실패, 폐위.' },
+  { order: 22, name: '강종', hanja: '康宗', altName: '왕오', birth: 1152, death: 1213, reignStart: 1211, reignEnd: 1213, parentOrder: 19, notes: '재위 2년.' },
+  { order: 23, name: '고종', hanja: '高宗', altName: '왕철', birth: 1192, death: 1259, reignStart: 1213, reignEnd: 1259, parentOrder: 22, notes: '몽고 침입(1231~). 강화 천도(1232). 팔만대장경 조성.' },
+  { order: 24, name: '원종', hanja: '元宗', altName: '왕정', birth: 1219, death: 1274, reignStart: 1259, reignEnd: 1274, parentOrder: 23, notes: '몽고에 항복. 개경 환도(1270). 삼별초의 난.' },
+  { order: 25, name: '충렬왕', hanja: '忠烈王', altName: '왕거', birth: 1236, death: 1308, reignStart: 1274, reignEnd: 1308, parentOrder: 24, notes: '원 간섭기 시작. 쿠빌라이 사위. 일본 정벌 동원.' },
+  { order: 26, name: '충선왕', hanja: '忠宣王', altName: '왕장', birth: 1275, death: 1325, reignStart: 1308, reignEnd: 1313, parentOrder: 25, notes: '원에서 만권당 운영. 두 차례 즉위.' },
+  { order: 27, name: '충숙왕', hanja: '忠肅王', altName: '왕만', birth: 1294, death: 1339, reignStart: 1313, reignEnd: 1339, parentOrder: 26, notes: '두 차례 즉위(1313-1330, 1332-1339).' },
+  { order: 28, name: '충혜왕', hanja: '忠惠王', altName: '왕정', birth: 1315, death: 1344, reignStart: 1330, reignEnd: 1344, parentOrder: 27, notes: '폭정으로 원에 압송, 유배 중 사망.' },
+  { order: 29, name: '충목왕', hanja: '忠穆王', altName: '왕흔', birth: 1337, death: 1348, reignStart: 1344, reignEnd: 1348, parentOrder: 28, notes: '8세 즉위·12세 붕어.' },
+  { order: 30, name: '충정왕', hanja: '忠定王', altName: '왕저', birth: 1337, death: 1352, reignStart: 1348, reignEnd: 1351, parentOrder: 28, notes: '왜구 침입 격화. 원에 의해 폐위.' },
+  { order: 31, name: '공민왕', hanja: '恭愍王', altName: '왕전', birth: 1330, death: 1374, reignStart: 1351, reignEnd: 1374, parentOrder: 27, notes: '반원자주 정책. 쌍성총관부 수복. 신돈 등용. 노국공주. 시해.' },
+  { order: 32, name: '우왕', hanja: '禑王', altName: '왕우', birth: 1365, death: 1389, reignStart: 1374, reignEnd: 1388, parentOrder: 31, notes: '신돈의 자라는 설(신우). 위화도 회군(1388)으로 폐위.' },
+  { order: 33, name: '창왕', hanja: '昌王', altName: '왕창', birth: 1380, death: 1389, reignStart: 1388, reignEnd: 1389, parentOrder: 32, notes: '재위 1년. 폐위·처형.' },
+  { order: 34, name: '공양왕', hanja: '恭讓王', altName: '왕요', birth: 1345, death: 1394, reignStart: 1389, reignEnd: 1392, parentOrder: 13, notes: '고려 마지막 왕. 이성계에 양위(1392). 후일 살해.' },
+]
